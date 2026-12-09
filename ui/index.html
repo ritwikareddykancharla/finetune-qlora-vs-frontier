@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QLoRA 1.5B vs. Prompted Frontier 70B/72B — Enterprise SLA Ticket Router Benchmark</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <p class="eyebrow">REAL CLOUD GPU QLORA + HF INFERENCE ROUTER BENCHMARK</p>
+        <h1>Fine-Tuned Small Model vs. Prompted Frontier Models</h1>
+        <p class="subtitle">
+          Qwen2.5-1.5B-Instruct (4-bit NF4 QLoRA, r=16) vs. Prompted Qwen2.5-72B &amp; Llama-3.3-70B
+          on 12-Rule Enterprise SLA Ticket Routing (100 In-Domain + 20 OOD Runtime Addenda)
+        </p>
+      </div>
+      <div class="topbar-actions">
+        <a id="hub-link" class="btn btn-secondary" href="https://huggingface.co/ritwika96/qwen25-1.5b-sla-router-qlora" target="_blank" rel="noopener">HF Hub Adapter</a>
+        <button id="theme-toggle" class="btn btn-secondary" type="button">Light Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="kpi-strip" class="kpi-grid" aria-label="Headline metrics"></section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Head-to-Head Benchmark Table</h2>
+          <p class="muted" id="provenance-note">Loading real benchmark measurements...</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="comparison-table">
+          <thead>
+            <tr>
+              <th>Model / System</th>
+              <th>Prompt Tokens</th>
+              <th>ID Exact (n=100)</th>
+              <th>ID JSON Valid</th>
+              <th>ID PII Clean</th>
+              <th>OOD Exact (n=20)</th>
+              <th>Latency p50 / p95</th>
+              <th>$/1M Tokens</th>
+              <th>$/10k Tickets</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Accuracy vs. Cost / Latency Pareto Frontier</h2>
+            <p class="muted">Compare In-Domain specialization against OOD runtime-rule generalization.</p>
+          </div>
+          <div class="controls">
+            <select id="pareto-split" aria-label="Split selector">
+              <option value="in_domain">In-Domain (n=100)</option>
+              <option value="ood">OOD Addenda (n=20)</option>
+            </select>
+            <select id="pareto-x" aria-label="X-axis selector">
+              <option value="cost">X: $/10k Tickets</option>
+              <option value="latency">X: Latency p50 (ms)</option>
+            </select>
+          </div>
+        </div>
+        <div id="pareto-chart" class="chart-box"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>QLoRA Training Curve &amp; Break-Even Economics</h2>
+            <p class="muted" id="training-meta">4-bit NF4 double-quant + LoRA r=16/alpha=32</p>
+          </div>
+        </div>
+        <div id="loss-chart" class="chart-box"></div>
+        <div id="economics-grid" class="mini-stats"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Fault-Injection &amp; Guardrail Recovery</h2>
+          <p class="muted">Controlled faults injected into QLoRA primary path; Hybrid Router guard intercepts and recovers via Frontier 72B.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="fault-table">
+          <thead>
+            <tr>
+              <th>Injected Fault Mode</th>
+              <th>Injected Tickets</th>
+              <th>Caught by Guard</th>
+              <th>Recovered Valid JSON</th>
+              <th>Recovered Exact Match</th>
+              <th>Recovery Rate</th>
+            </tr>
+          </thead>
+          <tbody id="fault-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Per-Ticket Error &amp; Disagreement Inspector</h2>
+          <p class="muted">Inspect real raw JSON outputs across Base 1.5B, QLoRA 1.5B, Llama-3.3-70B, Qwen2.5-72B, and Hybrid Router.</p>
+        </div>
+        <div class="controls">
+          <select id="diff-split" aria-label="Filter split">
+            <option value="all">All Splits (120)</option>
+            <option value="test">In-Domain (100)</option>
+            <option value="ood">OOD Addenda (20)</option>
+          </select>
+          <select id="diff-filter" aria-label="Filter disagreements">
+            <option value="disagree">Disagreements / Errors</option>
+            <option value="qlora_wins">QLoRA Beats Qwen-72B</option>
+            <option value="frontier_wins">Frontier Beats QLoRA</option>
+            <option value="all">All Tickets</option>
+          </select>
+          <input id="diff-search" type="search" placeholder="Search ticket ID or policy..." />
+        </div>
+      </div>
+      <div class="diff-layout">
+        <div id="ticket-list" class="ticket-list"></div>
+        <div id="ticket-detail" class="ticket-detail">
+          <p class="muted">Select a ticket to inspect ground truth and per-model predictions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>System Architecture</h2>
+          <p class="muted">Offline cloud GPU QLoRA pipeline + online hybrid router with red-dashed OOD and guardrail fallback path.</p>
+        </div>
+        <a class="btn btn-secondary" href="/api/architecture.svg" target="_blank" rel="noopener">Open Full SVG</a>
+      </div>
+      <div class="arch-wrap">
+        <img id="arch-img" src="/api/architecture.svg" alt="QLoRA vs Frontier System Architecture" />
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>All accuracy, latency, token, and USD metrics are loaded directly from <code>results.json</code> generated by real GPU and HF Inference Router runs.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

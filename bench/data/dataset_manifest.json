@@ -1,0 +1,41 @@
+{
+  "seed": 20260401,
+  "train_count": 600,
+  "test_count": 100,
+  "ood_count": 20,
+  "train_policy_distribution": {
+    "POL-BILLING-07": 50,
+    "POL-CHANGE-08": 50,
+    "POL-ENTERPRISE-06": 50,
+    "POL-FREEZE-09": 50,
+    "POL-GDPR-02": 50,
+    "POL-IAM-05": 50,
+    "POL-MAINT-11": 50,
+    "POL-OUTAGE-04": 50,
+    "POL-PAY-03": 50,
+    "POL-SEC-01": 50,
+    "POL-STD-12": 50,
+    "POL-VIP-10": 50
+  },
+  "test_policy_distribution": {
+    "POL-BILLING-07": 8,
+    "POL-CHANGE-08": 8,
+    "POL-ENTERPRISE-06": 8,
+    "POL-FREEZE-09": 9,
+    "POL-GDPR-02": 9,
+    "POL-IAM-05": 8,
+    "POL-MAINT-11": 8,
+    "POL-OUTAGE-04": 8,
+    "POL-PAY-03": 9,
+    "POL-SEC-01": 9,
+    "POL-STD-12": 8,
+    "POL-VIP-10": 8
+  },
+  "ood_policy_distribution": {
+    "POL-AI-AUDIT-15": 4,
+    "POL-DR-TEST-16": 4,
+    "POL-HOLIDAY-14": 4,
+    "POL-PARTNER-17": 4,
+    "POL-SANCTIONS-13": 4
+  }
+}

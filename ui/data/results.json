@@ -1,0 +1,581 @@
+{
+  "generated_at_utc": "2026-12-09T07:06:57.066672+00:00",
+  "dataset": {
+    "repo": "ritwika96/sla-router-qlora-bench",
+    "seed": 20260401,
+    "train_count": 600,
+    "test_count": 100,
+    "ood_count": 20
+  },
+  "hf_job_id": "6b18f9356c85904311536efa",
+  "hardware": {
+    "gpu_name": "NVIDIA A10G",
+    "gpu_vram_total_gb": 22.3,
+    "hf_flavor": "a10g-small",
+    "gpu_hourly_rate_usd": 1.0,
+    "base_infer_peak_vram_gb": 5.52,
+    "qlora_train_peak_vram_gb": 5.16,
+    "qlora_infer_peak_vram_gb": 4.16
+  },
+  "training": {
+    "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "adapter_repo": "ritwika96/qwen25-1.5b-sla-router-qlora",
+    "dataset_repo": "ritwika96/sla-router-qlora-bench",
+    "quantization": "4-bit NF4 double-quant (bitsandbytes)",
+    "loss_masking": "completion_only_assistant_tokens",
+    "compute_dtype": "bfloat16",
+    "lora_r": 32,
+    "lora_alpha": 64,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "trainable_params": 36929536,
+    "total_params_4bit_storage": 925545984,
+    "train_examples": 600,
+    "epochs": 6,
+    "effective_batch_size": 8,
+    "learning_rate": 0.0003,
+    "wall_clock_seconds": 742.33,
+    "training_cost_usd": 0.2062,
+    "final_train_loss": 0.057,
+    "loss_history": [
+      {
+        "step": 15,
+        "epoch": 0.2,
+        "loss": 0.849,
+        "learning_rate": 0.00015555555555555554
+      },
+      {
+        "step": 30,
+        "epoch": 0.4,
+        "loss": 0.1509,
+        "learning_rate": 0.000299983452504174
+      },
+      {
+        "step": 45,
+        "epoch": 0.6,
+        "loss": 0.0838,
+        "learning_rate": 0.00029880600883180344
+      },
+      {
+        "step": 60,
+        "epoch": 0.8,
+        "loss": 0.0622,
+        "learning_rate": 0.00029578366534511064
+      },
+      {
+        "step": 75,
+        "epoch": 1.0,
+        "loss": 0.0587,
+        "learning_rate": 0.0002909538931178862
+      },
+      {
+        "step": 90,
+        "epoch": 1.2,
+        "loss": 0.0369,
+        "learning_rate": 0.00028437657176087424
+      },
+      {
+        "step": 105,
+        "epoch": 1.4,
+        "loss": 0.0371,
+        "learning_rate": 0.00027613324703318446
+      },
+      {
+        "step": 120,
+        "epoch": 1.6,
+        "loss": 0.039,
+        "learning_rate": 0.00026632611983637254
+      },
+      {
+        "step": 135,
+        "epoch": 1.8,
+        "loss": 0.0333,
+        "learning_rate": 0.0002550767791256593
+      },
+      {
+        "step": 150,
+        "epoch": 2.0,
+        "loss": 0.0315,
+        "learning_rate": 0.00024252469444768044
+      },
+      {
+        "step": 165,
+        "epoch": 2.2,
+        "loss": 0.0275,
+        "learning_rate": 0.00022882548679431365
+      },
+      {
+        "step": 180,
+        "epoch": 2.4,
+        "loss": 0.0311,
+        "learning_rate": 0.00021414899921057078
+      },
+      {
+        "step": 195,
+        "epoch": 2.6,
+        "loss": 0.0316,
+        "learning_rate": 0.00019867719107719665
+      },
+      {
+        "step": 210,
+        "epoch": 2.8,
+        "loss": 0.0243,
+        "learning_rate": 0.00018260188217470003
+      },
+      {
+        "step": 225,
+        "epoch": 3.0,
+        "loss": 0.0221,
+        "learning_rate": 0.00016612237449795467
+      },
+      {
+        "step": 240,
+        "epoch": 3.2,
+        "loss": 0.0227,
+        "learning_rate": 0.0001494429813061605
+      },
+      {
+        "step": 255,
+        "epoch": 3.4,
+        "loss": 0.0223,
+        "learning_rate": 0.00013277049404305093
+      },
+      {
+        "step": 270,
+        "epoch": 3.6,
+        "loss": 0.0174,
+        "learning_rate": 0.00011631161853252026
+      },
+      {
+        "step": 285,
+        "epoch": 3.8,
+        "loss": 0.014,
+        "learning_rate": 0.00010027041223576733
+      },
+      {
+        "step": 300,
+        "epoch": 4.0,
+        "loss": 0.0137,
+        "learning_rate": 8.484575434289126e-05
+      },
+      {
+        "step": 315,
+        "epoch": 4.2,
+        "loss": 0.0137,
+        "learning_rate": 7.022888006479508e-05
+      },
+      {
+        "step": 330,
+        "epoch": 4.4,
+        "loss": 0.0164,
+        "learning_rate": 5.6601009695291535e-05
+      },
+      {
+        "step": 345,
+        "epoch": 4.6,
+        "loss": 0.0112,
+        "learning_rate": 4.4131101838348973e-05
+      },
+      {
+        "step": 360,
+        "epoch": 4.8,
+        "loss": 0.0119,
+        "learning_rate": 3.297375865600695e-05
+      },
+      {
+        "step": 375,
+        "epoch": 5.0,
+        "loss": 0.0112,
+        "learning_rate": 2.3267309107741234e-05
+      },
+      {
+        "step": 390,
+        "epoch": 5.2,
+        "loss": 0.0074,
+        "learning_rate": 1.5132093945312408e-05
+      },
+      {
+        "step": 405,
+        "epoch": 5.4,
+        "loss": 0.0073,
+        "learning_rate": 8.668973725766998e-06
+      },
+      {
+        "step": 420,
+        "epoch": 5.6,
+        "loss": 0.0083,
+        "learning_rate": 3.958078340273918e-06
+      },
+      {
+        "step": 435,
+        "epoch": 5.8,
+        "loss": 0.0063,
+        "learning_rate": 1.0578135621633176e-06
+      },
+      {
+        "step": 450,
+        "epoch": 6.0,
+        "loss": 0.0063,
+        "learning_rate": 4.136931003828614e-09
+      }
+    ]
+  },
+  "economics": {
+    "training_cost_usd": 0.2062,
+    "training_wall_clock_seconds": 742.33,
+    "breakeven_tickets_vs_qwen72b_batched": 328,
+    "breakeven_tickets_vs_llama70b_batched": 194,
+    "breakeven_tickets_vs_qwen72b_batch1": 1599,
+    "breakeven_tickets_vs_llama70b_batch1": 364,
+    "prompt_token_reduction_factor": 6.6
+  },
+  "fault_injection": {
+    "malformed_json": {
+      "injected_tickets": 10,
+      "faults_caught_by_guard": 10,
+      "recovered_valid_json": 10,
+      "recovered_exact_match": 8,
+      "recovery_rate": 1.0
+    },
+    "markdown_fence": {
+      "injected_tickets": 10,
+      "faults_caught_by_guard": 10,
+      "recovered_valid_json": 10,
+      "recovered_exact_match": 8,
+      "recovery_rate": 1.0
+    },
+    "pii_leak": {
+      "injected_tickets": 10,
+      "faults_caught_by_guard": 10,
+      "recovered_valid_json": 10,
+      "recovered_exact_match": 8,
+      "recovery_rate": 1.0
+    },
+    "timeout": {
+      "injected_tickets": 10,
+      "faults_caught_by_guard": 10,
+      "recovered_valid_json": 10,
+      "recovered_exact_match": 8,
+      "recovery_rate": 1.0
+    },
+    "invalid_enum": {
+      "injected_tickets": 10,
+      "faults_caught_by_guard": 10,
+      "recovered_valid_json": 10,
+      "recovered_exact_match": 8,
+      "recovery_rate": 1.0
+    }
+  },
+  "models": {
+    "base_qwen25_1.5b": {
+      "display_name": "Base Qwen2.5-1.5B-Instruct (Prompted)",
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "prompt_mode": "full_policy_3shot",
+      "source": "Real Cloud GPU (NVIDIA A10G, HF Jobs a10g-small)",
+      "in_domain": {
+        "count": 100,
+        "exact_match_rate": 0.43,
+        "structured_match_rate": 0.43,
+        "json_valid_rate": 1.0,
+        "pii_redaction_pass_rate": 1.0,
+        "field_accuracy": {
+          "queue": 0.86,
+          "severity": 0.55,
+          "sla_hours": 0.57,
+          "requires_escalation": 0.73,
+          "policy_code": 0.75
+        },
+        "latency_p50_ms": 2350.5,
+        "latency_p95_ms": 2512.7,
+        "latency_mean_ms": 2352.8,
+        "completion_tok_per_sec": 36.9,
+        "avg_prompt_tokens": 1809.0,
+        "avg_completion_tokens": 86.7,
+        "total_tokens": 189571,
+        "measured_run_cost_usd": 0.065355,
+        "cost_per_1m_tokens_usd": 0.3448,
+        "cost_per_10k_tickets_usd": 6.5355,
+        "batched_cost_per_1m_tokens_usd": 0.0592,
+        "batched_cost_per_10k_tickets_usd": 1.122,
+        "batch16_completion_tok_per_sec": 214.7
+      },
+      "ood": {
+        "count": 20,
+        "exact_match_rate": 1.0,
+        "structured_match_rate": 1.0,
+        "json_valid_rate": 1.0,
+        "pii_redaction_pass_rate": 1.0,
+        "field_accuracy": {
+          "queue": 1.0,
+          "severity": 1.0,
+          "sla_hours": 1.0,
+          "requires_escalation": 1.0,
+          "policy_code": 1.0
+        },
+        "latency_p50_ms": 2333.7,
+        "latency_p95_ms": 2546.0,
+        "latency_mean_ms": 2341.7,
+        "completion_tok_per_sec": 37.1,
+        "avg_prompt_tokens": 1885.5,
+        "avg_completion_tokens": 86.8,
+        "total_tokens": 39447,
+        "measured_run_cost_usd": 0.01301,
+        "cost_per_1m_tokens_usd": 0.3298,
+        "cost_per_10k_tickets_usd": 6.5048,
+        "batched_cost_per_1m_tokens_usd": 0.057,
+        "batched_cost_per_10k_tickets_usd": 1.1237,
+        "batch16_completion_tok_per_sec": 214.7
+      }
+    },
+    "qlora_qwen25_1.5b": {
+      "display_name": "QLoRA Qwen2.5-1.5B-Instruct (Fine-Tuned)",
+      "model_id": "ritwika96/qwen25-1.5b-sla-router-qlora",
+      "prompt_mode": "compact_zero_shot",
+      "source": "Real Cloud GPU (NVIDIA A10G, HF Jobs a10g-small)",
+      "in_domain": {
+        "count": 100,
+        "exact_match_rate": 0.88,
+        "structured_match_rate": 0.88,
+        "json_valid_rate": 1.0,
+        "pii_redaction_pass_rate": 1.0,
+        "field_accuracy": {
+          "queue": 1.0,
+          "severity": 0.93,
+          "sla_hours": 0.93,
+          "requires_escalation": 0.9,
+          "policy_code": 1.0
+        },
+        "latency_p50_ms": 1993.8,
+        "latency_p95_ms": 2135.5,
+        "latency_mean_ms": 2002.8,
+        "completion_tok_per_sec": 39.2,
+        "avg_prompt_tokens": 274.0,
+        "avg_completion_tokens": 78.5,
+        "total_tokens": 35251,
+        "measured_run_cost_usd": 0.055634,
+        "cost_per_1m_tokens_usd": 1.5782,
+        "cost_per_10k_tickets_usd": 5.5634,
+        "batched_cost_per_1m_tokens_usd": 0.1594,
+        "batched_cost_per_10k_tickets_usd": 0.562,
+        "batch16_completion_tok_per_sec": 388.1
+      },
+      "ood": {
+        "count": 20,
+        "exact_match_rate": 0.55,
+        "structured_match_rate": 0.55,
+        "json_valid_rate": 1.0,
+        "pii_redaction_pass_rate": 1.0,
+        "field_accuracy": {
+          "queue": 0.8,
+          "severity": 0.8,
+          "sla_hours": 0.55,
+          "requires_escalation": 0.8,
+          "policy_code": 0.8
+        },
+        "latency_p50_ms": 2084.1,
+        "latency_p95_ms": 2265.2,
+        "latency_mean_ms": 2090.1,
+        "completion_tok_per_sec": 38.9,
+        "avg_prompt_tokens": 350.5,
+        "avg_completion_tokens": 81.4,
+        "total_tokens": 8638,
+        "measured_run_cost_usd": 0.011612,
+        "cost_per_1m_tokens_usd": 1.3442,
+        "cost_per_10k_tickets_usd": 5.8058,
+        "batched_cost_per_1m_tokens_usd": 0.1349,
+        "batched_cost_per_10k_tickets_usd": 0.5826,
+        "batch16_completion_tok_per_sec": 388.1
+      }
+    },
+    "frontier_qwen25_72b": {
+      "display_name": "Prompted Qwen2.5-72B-Instruct (3-Shot Policy)",
+      "model_id": "Qwen/Qwen2.5-72B-Instruct",
+      "prompt_mode": "full_policy_3shot",
+      "source": "Real HF Inference Router (https://router.huggingface.co/v1/chat/completions)",
+      "api_errors": 0,
+      "in_domain": {
+        "count": 100,
+        "exact_match_rate": 0.88,
+        "structured_match_rate": 0.88,
+        "json_valid_rate": 1.0,
+        "pii_redaction_pass_rate": 1.0,
+        "field_accuracy": {
+          "queue": 0.97,
+          "severity": 0.91,
+          "sla_hours": 0.91,
+          "requires_escalation": 0.9,
+          "policy_code": 0.97
+        },
+        "latency_p50_ms": 3825.0,
+        "latency_p95_ms": 5810.4,
+        "latency_mean_ms": 3887.1,
+        "completion_tok_per_sec": 22.0,
+        "avg_prompt_tokens": 1809.0,
+        "avg_completion_tokens": 85.3,
+        "total_tokens": 189432,
+        "measured_run_cost_usd": 0.068537,
+        "cost_per_1m_tokens_usd": 0.3618,
+        "cost_per_10k_tickets_usd": 6.8537,
+        "batched_cost_per_1m_tokens_usd": null,
+        "batched_cost_per_10k_tickets_usd": null
+      },
+      "ood": {
+        "count": 20,
+        "exact_match_rate": 1.0,
+        "structured_match_rate": 1.0,
+        "json_valid_rate": 1.0,
+        "pii_redaction_pass_rate": 1.0,
+        "field_accuracy": {
+          "queue": 1.0,
+          "severity": 1.0,
+          "sla_hours": 1.0,
+          "requires_escalation": 1.0,
+          "policy_code": 1.0
+        },
+        "latency_p50_ms": 4510.7,
+        "latency_p95_ms": 6466.9,
+        "latency_mean_ms": 4631.8,
+        "completion_tok_per_sec": 18.7,
+        "avg_prompt_tokens": 1885.5,
+        "avg_completion_tokens": 86.8,
+        "total_tokens": 39445,
+        "measured_run_cost_usd": 0.01427,
+        "cost_per_1m_tokens_usd": 0.3618,
+        "cost_per_10k_tickets_usd": 7.1348,
+        "batched_cost_per_1m_tokens_usd": null,
+        "batched_cost_per_10k_tickets_usd": null
+      }
+    },
+    "frontier_llama33_70b": {
+      "display_name": "Prompted Llama-3.3-70B-Instruct (3-Shot Policy)",
+      "model_id": "meta-llama/Llama-3.3-70B-Instruct",
+      "prompt_mode": "full_policy_3shot",
+      "source": "Real HF Inference Router (https://router.huggingface.co/v1/chat/completions)",
+      "api_errors": 0,
+      "in_domain": {
+        "count": 100,
+        "exact_match_rate": 0.83,
+        "structured_match_rate": 0.83,
+        "json_valid_rate": 0.99,
+        "pii_redaction_pass_rate": 0.99,
+        "field_accuracy": {
+          "queue": 0.94,
+          "severity": 0.84,
+          "sla_hours": 0.84,
+          "requires_escalation": 0.86,
+          "policy_code": 0.93
+        },
+        "latency_p50_ms": 1184.6,
+        "latency_p95_ms": 1831.2,
+        "latency_mean_ms": 1216.0,
+        "completion_tok_per_sec": 66.2,
+        "avg_prompt_tokens": 1724.2,
+        "avg_completion_tokens": 80.5,
+        "total_tokens": 180468,
+        "measured_run_cost_usd": 0.112434,
+        "cost_per_1m_tokens_usd": 0.623,
+        "cost_per_10k_tickets_usd": 11.2434,
+        "batched_cost_per_1m_tokens_usd": null,
+        "batched_cost_per_10k_tickets_usd": null
+      },
+      "ood": {
+        "count": 20,
+        "exact_match_rate": 1.0,
+        "structured_match_rate": 1.0,
+        "json_valid_rate": 1.0,
+        "pii_redaction_pass_rate": 1.0,
+        "field_accuracy": {
+          "queue": 1.0,
+          "severity": 1.0,
+          "sla_hours": 1.0,
+          "requires_escalation": 1.0,
+          "policy_code": 1.0
+        },
+        "latency_p50_ms": 1233.4,
+        "latency_p95_ms": 5254.5,
+        "latency_mean_ms": 1567.2,
+        "completion_tok_per_sec": 53.8,
+        "avg_prompt_tokens": 1791.8,
+        "avg_completion_tokens": 84.3,
+        "total_tokens": 37522,
+        "measured_run_cost_usd": 0.02203,
+        "cost_per_1m_tokens_usd": 0.5871,
+        "cost_per_10k_tickets_usd": 11.0151,
+        "batched_cost_per_1m_tokens_usd": null,
+        "batched_cost_per_10k_tickets_usd": null
+      }
+    },
+    "hybrid_qlora_plus_frontier": {
+      "display_name": "Hybrid Router (QLoRA 1.5B + OOD/Guard -> Qwen2.5-72B)",
+      "model_id": "ritwika96/qwen25-1.5b-sla-router-qlora + Qwen/Qwen2.5-72B-Instruct",
+      "prompt_mode": "hybrid_compact_plus_ood_fallback",
+      "routing_breakdown": {
+        "routed_qlora": 100,
+        "routed_frontier_ood": 20,
+        "routed_frontier_fallback": 0,
+        "rejected": 0
+      },
+      "in_domain": {
+        "count": 100,
+        "exact_match_rate": 0.88,
+        "structured_match_rate": 0.88,
+        "json_valid_rate": 1.0,
+        "pii_redaction_pass_rate": 1.0,
+        "field_accuracy": {
+          "queue": 1.0,
+          "severity": 0.93,
+          "sla_hours": 0.93,
+          "requires_escalation": 0.9,
+          "policy_code": 1.0
+        },
+        "latency_p50_ms": 1993.8,
+        "latency_p95_ms": 2135.5,
+        "latency_mean_ms": 2002.8,
+        "completion_tok_per_sec": 39.2,
+        "avg_prompt_tokens": 274.0,
+        "avg_completion_tokens": 78.5,
+        "total_tokens": 35251,
+        "measured_run_cost_usd": 0.055634,
+        "cost_per_1m_tokens_usd": 1.5782,
+        "cost_per_10k_tickets_usd": 5.5634,
+        "batched_cost_per_1m_tokens_usd": 0.1594,
+        "batched_cost_per_10k_tickets_usd": 0.562
+      },
+      "ood": {
+        "count": 20,
+        "exact_match_rate": 1.0,
+        "structured_match_rate": 1.0,
+        "json_valid_rate": 1.0,
+        "pii_redaction_pass_rate": 1.0,
+        "field_accuracy": {
+          "queue": 1.0,
+          "severity": 1.0,
+          "sla_hours": 1.0,
+          "requires_escalation": 1.0,
+          "policy_code": 1.0
+        },
+        "latency_p50_ms": 4510.8,
+        "latency_p95_ms": 6467.0,
+        "latency_mean_ms": 4631.9,
+        "completion_tok_per_sec": 18.7,
+        "avg_prompt_tokens": 1885.5,
+        "avg_completion_tokens": 86.8,
+        "total_tokens": 39445,
+        "measured_run_cost_usd": 0.01427,
+        "cost_per_1m_tokens_usd": 0.3618,
+        "cost_per_10k_tickets_usd": 7.1348,
+        "batched_cost_per_1m_tokens_usd": null,
+        "batched_cost_per_10k_tickets_usd": null
+      },
+      "source": "Hybrid Pipeline over Real QLoRA + Real Qwen2.5-72B Traces"
+    }
+  }
+}
