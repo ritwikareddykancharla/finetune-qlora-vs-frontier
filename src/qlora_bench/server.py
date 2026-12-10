@@ -55,7 +55,7 @@ def create_app(results_dir: Path = RESULTS_DIR, ui_dir: Path = UI_DIR) -> FastAP
 
     pred_paths = [results_dir / "predictions_gpu.jsonl", results_dir / "predictions_frontier.jsonl"]
     qlora_client = RecordedTraceClient.from_jsonl_files(
-        "qlora_qwen25_1.5b", pred_paths, gpu_hourly_rate_usd=0.80
+        "qlora_qwen25_1.5b", pred_paths, gpu_hourly_rate_usd=1.00
     )
     frontier_client = RecordedTraceClient.from_jsonl_files("frontier_qwen25_72b", pred_paths)
     default_router = HybridTicketRouter(qlora_client=qlora_client, frontier_client=frontier_client)

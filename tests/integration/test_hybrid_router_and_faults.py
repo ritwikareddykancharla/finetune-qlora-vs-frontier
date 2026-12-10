@@ -219,3 +219,13 @@ def test_fastapi_serves_real_recorded_benchmark_and_ui() -> None:
     r_ui = client.get("/")
     assert r_ui.status_code == 200
     assert "Fine-Tuned Small Model vs. Prompted Frontier Models" in r_ui.text
+    assert "./architecture.svg" in r_ui.text
+    assert "/api/architecture.svg" not in r_ui.text
+
+    r_static_svg = client.get("/architecture.svg")
+    assert r_static_svg.status_code == 200
+    assert "image/svg+xml" in r_static_svg.headers["content-type"]
+
+    r_static_res = client.get("/data/results.json")
+    assert r_static_res.status_code == 200
+    assert r_static_res.json()["models"]["qlora_qwen25_1.5b"]["in_domain"]["count"] == 100

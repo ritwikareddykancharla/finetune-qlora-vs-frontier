@@ -26,6 +26,13 @@ jobs:
       - name: Lint with ruff
         run: uv run ruff check src tests bench scripts
 
+      - name: Check static UI JS syntax and bundled assets
+        run: |
+          node --check ui/app.js
+          test -f ui/data/results.json
+          test -f ui/data/diffs.json
+          test -f ui/architecture.svg
+
       - name: Verify dataset generator determinism
         run: |
           uv run python bench/generate_dataset.py
