@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fine-Tuned Small Model vs. Prompted Frontier Models — QLoRA 1.5B Benchmark</title>
-  <meta name="description" content="Real NVIDIA A10G 4-bit NF4 QLoRA fine-tuning of Qwen2.5-1.5B vs. prompted Qwen2.5-72B and Llama-3.3-70B on 12-rule enterprise SLA routing, OOD rigidity analysis, and Hybrid Router economics." />
-  <meta property="og:title" content="QLoRA 1.5B vs. Prompted 70B/72B — Enterprise SLA Ticket Router Blueprint" />
-  <meta property="og:description" content="43.0% -> 88.0% in-domain exact match, 6.6x smaller prompts, 55% -> 100% OOD restoration via Hybrid Router, and real A10G payback & utilization economics." />
+  <meta name="description" content="NVIDIA A10G 4-bit NF4 QLoRA fine-tuning of Qwen2.5-1.5B vs. prompted Qwen2.5-72B and Llama-3.3-70B on 12-rule enterprise SLA ticket routing, out-of-distribution policy overrides, and hybrid router GPU economics." />
+  <meta property="og:title" content="QLoRA 1.5B vs. Prompted 70B/72B — Enterprise SLA Ticket Router Benchmark" />
+  <meta property="og:description" content="43.0% -> 88.0% in-domain exact match, 6.6x smaller prompts (274 vs 1,809 tokens), out-of-distribution override failure analysis, and dedicated A10G utilization economics." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FAF7F2' stroke='%230F172A' stroke-width='3'/%3E%3Cpath d='M6 17h6l3-8 4 14 3-6h4' fill='none' stroke='%23C2410C' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,7 +22,7 @@
         <span>QLoRA 1.5B vs. Frontier</span>
       </a>
       <div class="nav-links">
-        <a class="btn btn-accent" href="#workbench">Payback &amp; Diff Lab</a>
+        <a class="btn btn-accent" href="#workbench">Payback &amp; Diff Workbench</a>
         <a class="btn btn-secondary" href="https://github.com/ritwikareddykancharla/finetune-qlora-vs-frontier" target="_blank" rel="noopener">GitHub Repo</a>
         <a id="hub-adapter-link" class="btn btn-secondary" href="https://huggingface.co/ritwika96/qwen25-1.5b-sla-router-qlora" target="_blank" rel="noopener">HF Adapter</a>
         <button class="btn btn-secondary" id="theme-toggle" type="button" aria-label="Toggle color theme">Dark Mode</button>
@@ -30,14 +30,14 @@
     </div>
   </header>
 
-  <nav class="sticky-toc" aria-label="Blueprint sections">
+  <nav class="sticky-toc" aria-label="Page sections">
     <div class="container sticky-toc-inner">
-      <span class="toc-label">Blueprint</span>
-      <a class="toc-chip" href="#problem">§01 Problem</a>
-      <a class="toc-chip" href="#architecture">§02 Animated Hybrid Flow &amp; Architecture</a>
-      <a class="toc-chip" href="#workbench">§03 Payback &amp; Diff Workbench</a>
-      <a class="toc-chip" href="#benchmark">§04 Live A10G &amp; Frontier Eval</a>
-      <a class="toc-chip" href="#tradeoffs">§05 Engineering Trade-Offs</a>
+      <span class="toc-label">Sections</span>
+      <a class="toc-chip" href="#problem">§01 Task &amp; Regimes</a>
+      <a class="toc-chip" href="#architecture">§02 Hybrid Router &amp; Mechanics</a>
+      <a class="toc-chip" href="#workbench">§03 Economics &amp; Diff Workbench</a>
+      <a class="toc-chip" href="#benchmark">§04 A10G &amp; Frontier Evaluation</a>
+      <a class="toc-chip" href="#tradeoffs">§05 Limitations &amp; Trade-Offs</a>
     </div>
   </nav>
 
@@ -47,42 +47,33 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-top-row">
-        <span class="eyebrow">ML Systems Blueprint · 4-bit NF4 QLoRA vs. 70B/72B Frontier</span>
+        <span class="eyebrow">ML Systems Benchmark · 4-bit NF4 QLoRA vs. 70B/72B Frontier APIs</span>
         <a id="hub-job-pill" class="runtime-pill" href="https://huggingface.co/jobs/ritwika96/6b18f9356c85904311536efa" target="_blank" rel="noopener">
           <span class="pulse-dot"></span>
-          <span id="runtime-pill-text">NVIDIA A10G HF Job 6b18f9356c85904311536efa · $0.2062 Train Cost</span>
+          <span id="runtime-pill-text">NVIDIA A10G (a10g-small, $1.00/hr) · $0.2062 Train Cost</span>
         </a>
       </div>
 
       <h1>Fine-Tuned Small Model vs. Prompted Frontier Models</h1>
       <p class="hero-sub" id="hero-subtitle">
-        Re-sending a 12-rule enterprise SLA policy manual on every 70B/72B API call burns 1,809 prompt tokens per ticket—yet blindly shipping a fine-tuned 1.5B model collapses the moment an unseen runtime policy addendum arrives.
+        Prompting a 70B/72B model with a 12-rule enterprise Service Level Agreement (SLA) manual sends 1,809 tokens on every ticket. Fine-tuning a 1.5B model compresses that static rulebook into its weights (274 prompt tokens)—but degrades its ability to obey new inline overrides unless paired with a hybrid router.
       </p>
 
       <div class="deadpan-brief card">
         <p class="deadpan-brief-lead">
-          Trained a real 4-bit NF4 QLoRA adapter on NVIDIA A10G (Qwen2.5-1.5B-Instruct, r=32, alpha=64, 36.9M trainable params, completion-only loss) and benchmarked it head-to-head against prompted Qwen2.5-72B &amp; Llama-3.3-70B behind a Hybrid Ticket Router:
+          This study fine-tunes <code>Qwen2.5-1.5B-Instruct</code> using 4-bit NormalFloat (NF4) QLoRA on a single NVIDIA A10G GPU and evaluates it against prompted <code>Qwen2.5-72B-Instruct</code> and <code>Llama-3.3-70B-Instruct</code> on 100 in-domain tickets plus 20 out-of-distribution (OOD) runtime policy overrides.
         </p>
         <ul>
-          <li><strong>Policy-in-weights compression:</strong> Internalizes all 12 static enterprise SLA policies into merged bf16 LoRA weights, cutting prompt overhead from <code>1,809.0</code> to <code>274.0</code> tokens (<code>6.6x</code> smaller) while enforcing strict JSON and zero raw PII.</li>
-          <li><strong>Empirical OOD rigidity stress test:</strong> Evaluates 20 unseen <code>[RUNTIME POLICY ADDENDUM]</code> override tickets (5 new addenda &times; 4 tickets), proving fine-tuned weight priors overpower inline instructions when untamed.</li>
-          <li><strong>Hybrid fast-path + escape hatch:</strong> Routes clean in-domain traffic through QLoRA 1.5B guarded by <code>RoutingValidator</code> (JSON/enum/PII regex), and bypasses explicit addenda or guardrail faults to prompted Qwen2.5-72B.</li>
-          <li><strong>Fixed-GPU vs. marginal economics:</strong> Separates saturated <code>batch=16</code> (<code>$0.562/10k</code>) from <code>batch=1</code> (<code>$5.563/10k</code>) and models the dedicated <code>$1.00/hr</code> (<code>$720/mo</code>) A10G utilization crossover rather than assuming 100% saturation.</li>
-        </ul>
-        <p style="font-size:0.88rem;font-weight:700;color:var(--ink);margin-bottom:0.4rem;">
-          Measured live across 100 in-domain + 20 OOD override tickets (NVIDIA A10G + HF Inference Router, Seed 20260401):
-        </p>
-        <ul class="metrics-list">
-          <li>In-domain exact match: <strong>43.0% &rarr; 88.0% (+45.0 pp)</strong> — matches prompted Qwen2.5-72B (<strong>88.0%</strong>, McNemar <code>p=1.00</code>) and beats Llama-3.3-70B (<strong>83.0%</strong>), with <strong>100%</strong> <code>queue</code> &amp; <code>policy_code</code> accuracy.</li>
-          <li>OOD explicit runtime override: QLoRA alone collapses to <strong>55.0%</strong> (<code>p=0.0039</code>); Hybrid Router restores <strong>100.0%</strong> by forwarding explicit addenda to Qwen2.5-72B.</li>
-          <li>Serving economics: <strong>$0.562/10k</strong> (<code>b=16</code> saturated, <strong>12.2x–20.0x</strong> cheaper than 72B/70B) to <strong>$5.563/10k</strong> (<code>b=1</code>); real A10G train cost <strong>$0.2062</strong> (<code>742.3s</code>), beating pay-per-token 72B on a dedicated GPU above <strong>1,459 tickets/hr</strong>.</li>
+          <li><strong>Policy-in-weights compression:</strong> Moving the 12 static rules and 3 few-shot examples out of the prompt and into trained weight updates lifts 1.5B exact match from 43.0% to 88.0%—matching <code>Qwen2.5-72B</code> (88.0%) while cutting prompt tokens 6.6&times;.</li>
+          <li><strong>Out-of-distribution rigidity:</strong> When a ticket includes an unseen inline <code>[RUNTIME POLICY ADDENDUM]</code>, standalone QLoRA drops to 55.0%, whereas untuned Base 1.5B and both frontier models follow the explicit addendum at 100.0%.</li>
+          <li><strong>Hybrid architecture &amp; GPU utilization floor:</strong> Routing explicit addenda and validation faults to <code>Qwen2.5-72B</code> keeps routine tickets on the 274-token fast path, while the cost model separates marginal training payback from the dedicated <code>$1.00/hr</code> GPU utilization crossover (<code>1,459 tickets/hr</code>).</li>
         </ul>
       </div>
 
       <div class="hero-actions">
-        <a class="btn btn-accent" href="#workbench">Launch Payback &amp; Diff Workbench</a>
-        <a class="btn btn-slate" href="#benchmark">Inspect Live A10G &amp; Frontier Eval</a>
-        <a class="btn btn-secondary" href="#architecture">Watch Animated Hybrid Flow</a>
+        <a class="btn btn-accent" href="#workbench">Open Payback &amp; Diff Workbench</a>
+        <a class="btn btn-slate" href="#benchmark">Inspect A10G &amp; Frontier Eval</a>
+        <a class="btn btn-secondary" href="#architecture">Explore Router &amp; Training Mechanics</a>
         <a id="hub-dataset-link" class="btn btn-secondary" href="https://huggingface.co/datasets/ritwika96/sla-router-qlora-bench" target="_blank" rel="noopener">HF Dataset</a>
         <a id="hub-job-link" class="btn btn-secondary" href="https://huggingface.co/jobs/ritwika96/6b18f9356c85904311536efa" target="_blank" rel="noopener">HF A10G Job</a>
       </div>
@@ -91,104 +82,149 @@
         <div class="card kpi-card" style="border-top-color:var(--accent);">
           <div class="kpi-val" id="kpi-id">43.0% &rarr; 88.0%</div>
           <div class="kpi-label">QLoRA 1.5B In-Domain Exact (n=100)</div>
-          <div class="kpi-sub" id="kpi-id-sub">Matches Qwen-72B (88%) &amp; beats Llama-70B (83%) · CI [80.2%, 93.0%]</div>
+          <div class="kpi-sub" id="kpi-id-sub">Matches Qwen-72B (88%, p=1.00); 88% vs Llama-70B (83%, p=0.405 n.s.)</div>
         </div>
         <div class="card kpi-card" style="border-top-color:var(--teal);">
-          <div class="kpi-val" id="kpi-cost">12.2x–20.0x</div>
-          <div class="kpi-label">Lower $/10k Tickets at batch=16</div>
+          <div class="kpi-val" id="kpi-cost">12.2&times;–20.0&times;</div>
+          <div class="kpi-label">Lower Marginal $/10k at batch=16</div>
           <div class="kpi-sub" id="kpi-cost-sub">$0.562 (b=16) to $5.563 (b=1) vs $6.854 (72B) / $11.243 (70B)</div>
         </div>
         <div class="card kpi-card" style="border-top-color:var(--pass);">
-          <div class="kpi-val" id="kpi-prompt">6.6x Smaller</div>
-          <div class="kpi-label">Compact Zero-Shot Prompt Size</div>
-          <div class="kpi-sub" id="kpi-prompt-sub">274 vs 1,809 avg prompt tok · $0.2062 A10G train (5.16 GB VRAM)</div>
+          <div class="kpi-val" id="kpi-prompt">6.6&times; Smaller</div>
+          <div class="kpi-label">Compact Zero-Shot Prompt</div>
+          <div class="kpi-sub" id="kpi-prompt-sub">274 vs 1,809 avg prompt tokens · $0.2062 A10G train (5.16 GB VRAM)</div>
         </div>
         <div class="card kpi-card" style="border-top-color:var(--amber);">
           <div class="kpi-val" id="kpi-ood">55% &rarr; 100%</div>
-          <div class="kpi-label">OOD Restored via Hybrid Router</div>
-          <div class="kpi-sub" id="kpi-ood-sub">QLoRA alone collapses to 55% (p=0.0039); OOD gate routes to 72B</div>
+          <div class="kpi-label">OOD Exact via Marker Gate (n=20)</div>
+          <div class="kpi-sub" id="kpi-ood-sub">QLoRA alone drops to 55%; explicit addendum marker routes to 72B by construction</div>
         </div>
       </div>
 
       <div class="pipeline-bar">
-        <div class="pipe-step"><span class="pipe-num">01</span>Ticket</div>
+        <div class="pipe-step"><span class="pipe-num">01</span>Ticket Input</div>
         <span class="pipe-arrow">&rarr;</span>
-        <div class="pipe-step"><span class="pipe-num">02</span>OOD Addendum Gate</div>
+        <div class="pipe-step"><span class="pipe-num">02</span>Addendum Gate</div>
         <span class="pipe-arrow">&rarr;</span>
         <div class="pipe-step"><span class="pipe-num">03</span>QLoRA 1.5B Fast Path</div>
         <span class="pipe-arrow">&rarr;</span>
-        <div class="pipe-step"><span class="pipe-num">04</span>Schema/PII Guard</div>
+        <div class="pipe-step"><span class="pipe-num">04</span>Schema &amp; PII Guard</div>
         <span class="pipe-arrow">&rarr;</span>
         <div class="pipe-step"><span class="pipe-num">05</span>72B Escape Hatch</div>
       </div>
+    </section>
 
-      <div class="story-grid">
-        <div class="card" style="border-top:5px solid var(--fail);">
-          <span class="tag tag-fail" style="margin-bottom:0.45rem;">Without Hybrid QLoRA Routing</span>
-          <h3 class="story-title">Pay frontier tax on every ticket—or suffer silent OOD rigidity</h3>
-          <p class="story-copy">
-            Sending all 12 policy rules and 3-shot examples to <span class="mono" style="font-size:0.78rem;">Qwen2.5-72B</span> or <span class="mono" style="font-size:0.78rem;">Llama-3.3-70B</span> costs <span class="mono" style="font-size:0.78rem;">$6.85–$11.24</span> per 10k tickets and burns <span class="mono" style="font-size:0.78rem;">1,809</span> prompt tokens every time. Conversely, deploying a standalone QLoRA 1.5B model hits 88% in-domain but drops to <span class="mono" style="font-size:0.78rem;">55.0%</span> on unseen runtime addenda—silently snapping 6h/8h/72h SLAs back to memorized 4h priors.
+    <!-- §01 THE TASK & DECISION BOUNDARY -->
+    <section class="section" id="problem">
+      <div class="section-kicker">§01 · The Task &amp; Decision Boundary</div>
+      <h2>What the router classifies, how exact match is graded, and three operating regimes</h2>
+      <p class="section-intro">
+        Each incoming support ticket arrives as structured account metadata plus unstructured prose containing raw Personally Identifiable Information (PII: emails, IPv4 addresses, <code>ACCT-*</code> IDs, and phone numbers). The model must apply a 12-rule precedence tree, emit one strict 6-key JSON object with no markdown fences, and redact all raw PII in <code>redacted_summary</code> so downstream queue logs stay compliant.
+      </p>
+
+      <div class="task-grid">
+        <div class="card" style="border-top:5px solid var(--teal);">
+          <span class="tag tag-teal">Example Input Ticket (TST-0031)</span>
+          <pre class="task-code">TICKET_ID: TST-0031
+TENANT_TIER: starter    REGION: APAC    CATEGORY_HINT: change
+AFFECTED_USERS: 1       AMOUNT_USD: 0   IMPACT_SCOPE: degraded
+QUARTER_END_FREEZE: false   VIP_ACCOUNT: true   DATA_EXPOSURE: false
+SUBJECT: Firewall IP allowlist addition for NAT gateway
+BODY: Network team ops@client.io requests adding 198.51.100.42
+      to tenant-portal allowlist for ACCT-849201.</pre>
+          <p style="font-size:0.8rem;color:var(--ink-muted);margin-top:0.55rem;">
+            <strong>Precedence trap:</strong> <code>CATEGORY_HINT=change</code> normally maps to <code>POL-CHANGE-08</code> (<code>infra-sre</code>, 24h). Because <code>VIP_ACCOUNT=true</code> sits higher in the tree (Rule 7 vs. Rule 10), <code>POL-VIP-10</code> overrides it. QLoRA 1.5B gets this right; prompted Qwen2.5-72B misroutes to <code>infra-sre</code>.
           </p>
         </div>
+
         <div class="card" style="border-top:5px solid var(--pass);">
-          <span class="tag tag-pass" style="margin-bottom:0.45rem;">With QLoRA 1.5B + Hybrid Escape Hatch</span>
-          <h3 class="story-title">274-token fast path for routine SLA routing, 72B on policy shifts</h3>
-          <p class="story-copy">
-            A deterministic Stage 1 gate checks for <span class="mono" style="font-size:0.78rem;">[RUNTIME POLICY ADDENDUM]</span> in under <span class="mono" style="font-size:0.78rem;">0.2 ms</span>. Routine tickets stay on merged bf16 QLoRA 1.5B (<span class="mono" style="font-size:0.78rem;">100%</span> queue &amp; policy accuracy, <span class="mono" style="font-size:0.78rem;">$0.562/10k</span> at <span class="mono" style="font-size:0.78rem;">b=16</span>) behind a strict JSON/PII guard, while explicit addenda escape straight to Qwen2.5-72B (<span class="mono" style="font-size:0.78rem;">100%</span> OOD exact, <span class="mono" style="font-size:0.78rem;">$1.657/10k</span> blended at 16.7% OOD).
+          <span class="tag tag-pass">Target Strict JSON Output &amp; Grading Rule</span>
+          <pre class="task-code">{
+  "queue": "enterprise-tam",
+  "severity": "SEV2",
+  "sla_hours": 4,
+  "requires_escalation": true,
+  "policy_code": "POL-VIP-10",
+  "redacted_summary": "Firewall IP allowlist addition for NAT gateway (APAC/starter): Network team [EMAIL] requests adding [IP] to tenant..."
+}</pre>
+          <p style="font-size:0.8rem;color:var(--ink-muted);margin-top:0.55rem;">
+            <strong>Exact Match Definition:</strong> A prediction passes <code>exact_match</code> only when all 5 structured fields (<code>queue</code>, <code>severity</code>, <code>sla_hours</code>, <code>requires_escalation</code>, <code>policy_code</code>) match ground truth verbatim <em>and</em> the response is valid fence-free JSON with zero unredacted PII tokens.
           </p>
         </div>
       </div>
-    </section>
 
-    <!-- §01 PROBLEM -->
-    <section class="section" id="problem">
-      <div class="section-kicker">§01 · The Fine-Tuning Decision Boundary</div>
-      <h2>When fine-tuning wins, when it loses (OOD), and when GPUs actually pay back</h2>
-      <p class="section-intro">
-        Fine-tuning a 1.5B model is neither magic nor obsolete. Three measured regimes separate where QLoRA dominates from where prompted 70B/72B models win outright.
-      </p>
+      <details class="rules-details">
+        <summary>Inspect all 12 static enterprise SLA routing rules (strict top-to-bottom precedence)</summary>
+        <div class="table-wrap" style="box-shadow:none;border-top:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>Priority</th>
+                <th>Policy Code</th>
+                <th>Trigger Condition</th>
+                <th>Target Queue &amp; SLA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">01</td><td><code>POL-SEC-01</code></td><td><code>category="security"</code> (or non-EU/UK privacy + data exposure)</td><td class="mono">secops-p0 · SEV1 · 1h · esc=true</td></tr>
+              <tr><td class="mono">02</td><td><code>POL-GDPR-02</code></td><td><code>region in {EU, UK}</code> AND (<code>privacy</code> OR <code>data_exposure=true</code>)</td><td class="mono">data-privacy · SEV1/2 · 4h · esc=true</td></tr>
+              <tr><td class="mono">03</td><td><code>POL-PAY-03</code></td><td><code>category="payments"</code> (threshold: <code>users&ge;50</code> or <code>enterprise</code>)</td><td class="mono">payments-ops · SEV1/2 · 1h/4h</td></tr>
+              <tr><td class="mono">04</td><td><code>POL-FREEZE-09</code></td><td><code>quarter_end_freeze=true</code> AND <code>category="billing"</code></td><td class="mono">billing-dispute · SEV2 · 4h · esc=true</td></tr>
+              <tr><td class="mono">05</td><td><code>POL-OUTAGE-04</code></td><td><code>category="outage"</code> (tiered by <code>affected_users</code> &amp; <code>enterprise</code>)</td><td class="mono">infra-sre · SEV1/2/3 · 1h/4h/12h</td></tr>
+              <tr><td class="mono">06</td><td><code>POL-IAM-05</code></td><td><code>category="identity"</code> (tiered by <code>affected_users</code>, <code>enterprise</code>, <code>vip</code>)</td><td class="mono">identity-iam · SEV1/2/3 · 1h/4h/12h</td></tr>
+              <tr><td class="mono">07</td><td><code>POL-VIP-10</code></td><td><code>vip_account=true</code> AND <code>category in {support, change, maintenance, privacy}</code></td><td class="mono">enterprise-tam · SEV2 · 4h · esc=true</td></tr>
+              <tr><td class="mono">08</td><td><code>POL-ENTERPRISE-06</code></td><td><code>tenant_tier="enterprise"</code> AND <code>category in {support, privacy}</code></td><td class="mono">enterprise-tam · SEV2/3 · 4h/12h</td></tr>
+              <tr><td class="mono">09</td><td><code>POL-BILLING-07</code></td><td><code>category="billing"</code> (thresholds: <code>amount&ge;$5k</code> SEV3; <code>amount&ge;$25k</code> or <code>vip</code> esc)</td><td class="mono">billing-dispute · SEV3/4 · 12h/24h</td></tr>
+              <tr><td class="mono">10</td><td><code>POL-CHANGE-08</code></td><td><code>category="change"</code></td><td class="mono">infra-sre · SEV3 · 24h · esc=false</td></tr>
+              <tr><td class="mono">11</td><td><code>POL-MAINT-11</code></td><td><code>category="maintenance"</code></td><td class="mono">support-l2 · SEV4 · 72h · esc=false</td></tr>
+              <tr><td class="mono">12</td><td><code>POL-STD-12</code></td><td>Default fallback (tiered by <code>impact_scope</code>)</td><td class="mono">support-l2 · SEV3/4 · 24h/72h</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
       <div class="grid-3">
         <div class="problem-card" style="border-top-color:var(--pass);">
           <div>
-            <span class="tag tag-pass">Regime 01 · When Fine-Tuning Wins</span>
-            <h3>High-Volume Stable Policy Compression</h3>
-            <p>When routing rules are fixed and traffic is sustained, baking 12 enterprise policies into 36.9M LoRA weights lifts Qwen2.5-1.5B from 43.0% to 88.0% exact match—hitting 100% on <code>queue</code> and <code>policy_code</code> while cutting prompt size by 6.6x.</p>
+            <span class="tag tag-pass">Regime 01 · Stable Rules</span>
+            <h3>High-Volume Static Policy Compression</h3>
+            <p>When routing rules are stable and volume is high, baking the 12 policies into 36.9M LoRA parameters lifts Qwen2.5-1.5B from 43.0% to 88.0% exact match—reaching 100% on <code>queue</code> and <code>policy_code</code> while shrinking prompt context from 1,809 to 274 tokens.</p>
           </div>
-          <div class="problem-stat" style="background:var(--pass-soft);color:var(--pass);">Result: 88.0% ID exact (p=1.00 vs 72B) · 274 vs 1,809 tok</div>
+          <div class="problem-stat" style="background:var(--pass-soft);color:var(--pass);">88.0% in-domain exact (p=1.00 vs 72B) · 6.6&times; smaller prompt</div>
         </div>
 
         <div class="problem-card" style="border-top-color:var(--fail);">
           <div>
-            <span class="tag tag-fail">Regime 02 · When Fine-Tuning Loses (OOD)</span>
-            <h3>Over-Specialized Weight Priors on New Rules</h3>
-            <p>When a ticket carries an unseen inline <code>[RUNTIME POLICY ADDENDUM]</code>, QLoRA's memorized priors fight the prompt—collapsing to 55.0% (9/20 misses: 5 SLA snaps to 4h + 4 full policy reversions), while untuned Base 1.5B and 72B follow instructions at 100%.</p>
+            <span class="tag tag-fail">Regime 02 · Policy Shifts (OOD)</span>
+            <h3>Fine-Tuned Priors Override Inline Instructions</h3>
+            <p>When a ticket carries an unseen inline <code>[RUNTIME POLICY ADDENDUM]</code>, QLoRA ignores or partially overwrites the new rule—dropping to 55.0% (5 SLA snaps from 8h/6h back to 4h, plus 4 full policy reversions). Untuned Base 1.5B and both 70B/72B models obey the addendum at 100%.</p>
           </div>
-          <div class="problem-stat" style="background:var(--fail-soft);color:var(--fail);">Result: 55.0% vs 100.0% OOD (McNemar p=0.0039)</div>
+          <div class="problem-stat" style="background:var(--fail-soft);color:var(--fail);">55.0% standalone vs 100.0% Base / 72B (5 clustered addenda)</div>
         </div>
 
         <div class="problem-card" style="border-top-color:var(--accent);">
           <div>
-            <span class="tag tag-accent">Regime 03 · Economics &amp; Utilization</span>
-            <h3>Marginal Payback vs. Dedicated $1/hr A10G</h3>
-            <p>Marginal savings pay back the $0.2062 A10G training run in just 328 tickets (<code>b=16</code>) or 1,599 tickets (<code>b=1</code>). Yet a dedicated $1.00/hr ($720/mo) GPU still loses to pay-per-token Qwen-72B below 1,459 sustained tickets/hr (8.2% of <code>b=16</code> cap).</p>
+            <span class="tag tag-accent">Regime 03 · Infrastructure Sizing</span>
+            <h3>Marginal Payback vs. Dedicated GPU Floor</h3>
+            <p>At saturated <code>batch=16</code> throughput, marginal serving savings repay the $0.2062 training run in 328 tickets. However, renting a dedicated <code>$1.00/hr</code> (<code>$720/mo</code>) A10G is only cheaper than pay-per-token Qwen2.5-72B above 1,459 sustained tickets/hr (8.2% of <code>batch=16</code> capacity).</p>
           </div>
-          <div class="problem-stat">Result: Fixed A10G beats 72B API only above 1,459 tickets/hr</div>
+          <div class="problem-stat">Dedicated A10G cheaper than 72B API only above 1,459 tickets/hr</div>
         </div>
       </div>
     </section>
 
-    <!-- §02 ANIMATED HYBRID FLOW & ARCHITECTURE (2-TAB VIEWER) -->
+    <!-- §02 INTERACTIVE HYBRID ROUTER & TRAINING MECHANICS -->
     <section class="section" id="architecture">
-      <div class="section-kicker">§02 · Animated Hybrid Flow &amp; Excalidraw Architecture</div>
-      <h2>Watch live packets route across QLoRA 1.5B, guardrails, and the 72B escape hatch</h2>
+      <div class="section-kicker">§02 · Hybrid Router &amp; Under-the-Hood Mechanics</div>
+      <h2>Step through packet routing, training mechanics, and the source code behind each path</h2>
       <p class="section-intro">
-        Inspect the live animated Hybrid Ticket Router across four measured benchmark scenarios, or switch to the full zoomable Excalidraw system blueprint (available as a static <code>.excalidraw</code> download).
+        Select any of the four scenarios below to trace how requests move through the router—or inspect the 4-bit NF4 QLoRA training pipeline—alongside condensed source excerpts from <code>src/qlora_bench/</code> and <code>scripts/train_and_eval_qlora.py</code>.
       </p>
 
       <div class="arch-toolbar">
         <div class="tab-group" role="tablist" aria-label="Architecture viewer tabs">
-          <button class="tab-btn active" id="tab-flow" role="tab" aria-selected="true" type="button">1. Interactive Hybrid Routing Flow</button>
-          <button class="tab-btn" id="tab-excal" role="tab" aria-selected="false" type="button">2. Excalidraw System Architecture</button>
+          <button class="tab-btn active" id="tab-flow" role="tab" aria-selected="true" type="button">1. Interactive Flow &amp; Mechanics</button>
+          <button class="tab-btn" id="tab-excal" role="tab" aria-selected="false" type="button">2. Full System Diagram</button>
         </div>
 
         <!-- Contextual controls for Tab 1 (Flow) -->
@@ -198,44 +234,47 @@
           <button class="btn btn-secondary btn-sm" id="flow-replay-btn" type="button">Replay</button>
         </div>
 
-        <!-- Contextual controls for Tab 2 (Excalidraw) -->
+        <!-- Contextual controls for Tab 2 (System Diagram) -->
         <div id="excal-toolbar-controls" class="hidden" style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;">
           <button class="btn btn-secondary btn-sm" id="zoom-out-btn" type="button">Zoom Out</button>
           <button class="btn btn-secondary btn-sm mono" id="zoom-pct-btn" type="button">100%</button>
           <button class="btn btn-secondary btn-sm" id="zoom-in-btn" type="button">Zoom In</button>
-          <a class="btn btn-accent btn-sm" href="./architecture.excalidraw" download="qlora-vs-frontier-architecture.excalidraw">Download .excalidraw</a>
+          <a class="btn btn-accent btn-sm" href="./architecture.excalidraw" download="qlora-vs-frontier-architecture.excalidraw">Download Source (.excalidraw)</a>
         </div>
       </div>
 
-      <!-- TAB 1 PANEL: Animated SVG Flow -->
+      <!-- TAB 1 PANEL: Interactive Flow + Synchronized Under-the-Hood Walkthrough -->
       <div id="panel-flow">
-        <div class="scenario-bar" role="tablist" aria-label="Routing flow scenarios">
+        <div class="scenario-bar" role="tablist" aria-label="Routing and training scenarios">
           <button class="scenario-tab active" role="tab" aria-selected="true" data-scenario="id_fast" type="button">
             <span class="sc-dot" style="background:#059669;"></span>
-            <span>In-Domain SLA Ticket &rarr; QLoRA 1.5B Fast Path</span>
+            <span>1. In-Domain Fast Path &rarr; QLoRA 1.5B</span>
           </button>
           <button class="scenario-tab" role="tab" aria-selected="false" data-scenario="ood_escape" type="button">
             <span class="sc-dot" style="background:#C2410C;"></span>
-            <span>Unseen OOD Addendum &rarr; 72B Escape Hatch</span>
+            <span>2. OOD Addendum &rarr; 72B Escape Hatch</span>
           </button>
           <button class="scenario-tab" role="tab" aria-selected="false" data-scenario="loss_upgrade" type="button">
             <span class="sc-dot" style="background:#6D28D9;"></span>
-            <span>Run 1 &rarr; 2 Completion-Only Upgrade (+66 pp)</span>
+            <span>3. Training Mechanics: NF4 QLoRA &amp; -100 Masking</span>
           </button>
           <button class="scenario-tab" role="tab" aria-selected="false" data-scenario="fault_guard" type="button">
             <span class="sc-dot" style="background:#DC2626;"></span>
-            <span>Fault Guardrail Recovery (PII/JSON &rarr; 72B)</span>
+            <span>4. Fault Guardrail Recovery (PII/JSON &rarr; 72B)</span>
           </button>
         </div>
 
         <div class="arch-viewport">
-          <div id="flow-svg-host" class="flow-svg-host" aria-label="Animated hybrid routing diagram"></div>
+          <div id="flow-svg-host" class="flow-svg-host" aria-label="Interactive hybrid routing diagram"></div>
         </div>
 
         <div class="card flow-caption-card" id="flow-caption" style="margin-top:1rem;"></div>
+
+        <!-- Synchronized "How It Works Under the Hood" Walkthrough -->
+        <div class="card under-hood-card" id="flow-under-hood" aria-live="polite"></div>
       </div>
 
-      <!-- TAB 2 PANEL: Zoomable Excalidraw -->
+      <!-- TAB 2 PANEL: Zoomable System Diagram -->
       <div id="panel-excal" class="hidden">
         <div class="arch-viewport scroll-tall">
           <img id="diagram-img" class="arch-img" src="./architecture.svg" alt="QLoRA vs Prompted Frontier System Architecture Diagram" loading="lazy" />
@@ -245,11 +284,16 @@
 
     <!-- §03 INTERACTIVE PAYBACK CALCULATOR & DIFF WORKBENCH -->
     <section class="section" id="workbench">
-      <div class="section-kicker">§03 · Interactive Payback Calculator &amp; Prediction Diff Workbench</div>
-      <h2>Model GPU payback &amp; OOD blended cost, then inspect all 120 real predictions field-by-field</h2>
+      <div class="section-kicker">§03 · Economics Simulator &amp; Prediction Diff Workbench</div>
+      <h2>Model GPU utilization crossover vs. marginal payback, then inspect all 120 predictions</h2>
       <p class="section-intro">
-        Every calculation below hydrates live from <code>./data/results.json</code> and <code>./data/diffs.json</code>. Stress-test ticket volume (100 &rarr; 1M), dedicated A10G utilization (50 &rarr; 18k/hr), and OOD traffic share (0% &rarr; 50%) before inspecting exact field diffs.
+        Every calculation below is driven by <code>./data/results.json</code> and <code>./data/diffs.json</code>. Compare cumulative ticket volume (100 &rarr; 1M), dedicated <code>$1.00/hr</code> A10G utilization (50 &rarr; 18k tickets/hr), and out-of-distribution traffic share (0% &rarr; 50%), then inspect exact field diffs across all five systems.
       </p>
+
+      <!-- Cost-Model Intuition & Derivation -->
+      <div class="intuition-callout">
+        <strong>Payback vs. Utilization Crossover:</strong> <em>Marginal payback</em> (328 tickets at <code>batch=16</code>) asks: "Given an already busy GPU, when is the $0.21 training run repaid?"—almost immediately. <em>Dedicated GPU crossover</em> (<strong>1,459 tickets/hr</strong>, or 8.2% of <code>batch=16</code> capacity) asks the infrastructure-sizing question: "At what sustained traffic rate is renting a $1.00/hr ($720/month) A10G cheaper than calling pay-per-token Qwen2.5-72B?"
+      </div>
 
       <!-- Part A: 2-Column Payback, Utilization & OOD Mix Workbench -->
       <div class="card" style="margin-bottom:1.25rem;">
@@ -257,57 +301,58 @@
           <!-- Left: Volume / GPU Utilization Payback Simulator -->
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.65rem;">
-              <span class="tag tag-accent">Economics Simulator · Real A10G ($0.2062 Train)</span>
-              <label class="toggle-chip"><input id="payback-inc-run1" type="checkbox" /> Include Run 1 ($0.3363 total train)</label>
+              <span class="tag tag-accent">Economics Simulator · NVIDIA A10G ($0.2062 Train)</span>
+              <label class="toggle-chip" id="payback-inc-run1-wrap"><input id="payback-inc-run1" type="checkbox" /> Include Run 1 ($0.3363 total train)</label>
             </div>
 
             <div class="control-pair">
               <div>
                 <label class="field-label" for="payback-mode">Simulation Regime</label>
                 <select id="payback-mode">
-                  <option value="volume">Ticket Volume (100 &rarr; 1,000,000)</option>
-                  <option value="utilization">Dedicated $1/hr A10G (50 &rarr; 18k/hr)</option>
+                  <option value="utilization">Dedicated $1/hr A10G Crossover (50 &rarr; 18k/hr)</option>
+                  <option value="volume">Cumulative Ticket Volume (100 &rarr; 1,000,000)</option>
                 </select>
               </div>
               <div>
                 <label class="field-label" for="payback-batch">QLoRA Serving Operating Point</label>
                 <select id="payback-batch">
                   <option value="b16">batch=16 saturated ($0.562 / 10k)</option>
-                  <option value="b1">batch=1 unbatched ($5.563 / 10k)</option>
+                  <option value="b1">batch=1 single-stream ($5.563 / 10k)</option>
                 </select>
               </div>
             </div>
 
             <div class="slider-panel">
               <div class="slider-head">
-                <span class="mono" id="payback-slider-label" style="font-size:0.7rem;font-weight:700;text-transform:uppercase;">Cumulative Ticket Volume (log scale)</span>
-                <strong class="slider-big-val" id="payback-slider-readout">10,000 tickets</strong>
+                <span class="mono" id="payback-slider-label" style="font-size:0.7rem;font-weight:700;text-transform:uppercase;">Sustained Hourly Throughput (Dedicated $1.00/hr A10G)</span>
+                <strong class="slider-big-val" id="payback-slider-readout">1,458 tickets/hr</strong>
               </div>
-              <input id="payback-slider" type="range" min="0" max="1000" step="1" value="500" aria-label="Ticket volume or hourly throughput slider" />
+              <input id="payback-slider" type="range" min="0" max="1000" step="1" value="573" aria-label="Ticket volume or hourly throughput slider" />
               <div class="slider-ticks" id="payback-ticks">
-                <span>100</span><span>1,000</span><span>10,000</span><span>100,000</span><span>1,000,000</span>
+                <span>50/hr</span><span>218/hr</span><span>949/hr</span><span>4,132/hr</span><span>18,000/hr</span>
               </div>
             </div>
 
             <div id="payback-chart" class="chart-paper"></div>
             <div id="payback-cards" class="kv-grid-4"></div>
+            <p class="footnote" id="payback-mode-note" style="margin-top:0.75rem;"></p>
           </div>
 
-          <!-- Right: OOD Share Blended Cost & Accuracy Simulator -->
+          <!-- Right: OOD Share Blended Cost & Accuracy Simulator + Cost Derivation Table -->
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.65rem;">
               <span class="tag tag-teal">Hybrid OOD-Share Simulator · Blended Mix</span>
-              <span class="mono" style="font-size:0.66rem;color:var(--ink-muted);">Benchmark: 100 ID / 20 OOD (16.7%)</span>
+              <span class="mono" style="font-size:0.66rem;color:var(--ink-muted);">Benchmark split: 100 ID / 20 OOD (16.7%)</span>
             </div>
 
             <div class="slider-panel">
               <div class="slider-head">
                 <span class="mono" style="font-size:0.7rem;font-weight:700;text-transform:uppercase;">Runtime Addendum (OOD) Share</span>
-                <strong class="slider-big-val" id="ood-mix-readout">16.7% OOD &rarr; $1.657 / 10k</strong>
+                <strong class="slider-big-val" id="ood-mix-readout">16.7% OOD &rarr; $1.660 / 10k</strong>
               </div>
-              <input id="ood-share-slider" type="range" min="0" max="50" step="0.1" value="16.7" aria-label="OOD ticket share percentage" />
+              <input id="ood-share-slider" type="range" min="0" max="50" step="0.1" value="16.7" aria-label="Out-of-distribution ticket share percentage" />
               <div class="slider-ticks">
-                <span>0% OOD (Pure ID)</span><span>16.7% (Bench)</span><span>35% OOD</span><span>50% OOD</span>
+                <span>0% OOD (All In-Domain)</span><span>16.7% (Bench)</span><span>35% OOD</span><span>50% OOD</span>
               </div>
             </div>
 
@@ -318,14 +363,48 @@
                 <div class="mix-seg-ood" style="width:16.7%;">16.7% 72B</div>
               </div>
               <div class="mono" style="font-size:0.66rem;color:var(--ink-muted);">
-                Blended formula (b=16): <code>$0.562&middot;(1&minus;f) + $7.135&middot;f</code> per 10k tickets
+                Linear interpolation (assuming 100% marker-gate recall, b=16): <code>$0.562&middot;(1&minus;f) + $7.135&middot;f</code> per 10k tickets
               </div>
             </div>
 
             <div id="ood-mix-cards" class="kv-grid-4" style="margin-top:0;"></div>
 
-            <div class="footnote" id="ood-mix-footnote" style="margin-top:0.75rem;">
-              Measured hybrid routing split across 120 tickets: <strong>100 QLoRA</strong> / <strong>20 Frontier OOD</strong> / <strong>0 Guard Fallback</strong> / <strong>0 Rejected</strong>. At 16.7% OOD, a dedicated $1/hr A10G still needs ~<strong>1,751 total tickets/hr</strong> (1,459 in-domain/hr) to beat pay-per-token Qwen2.5-72B.
+            <div class="table-wrap econ-eq-table" style="box-shadow:none;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cost Quantity</th>
+                    <th>Derivation (from A10G &amp; API runs)</th>
+                    <th class="num">Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>batch=16</code> GPU Capacity</td>
+                    <td class="mono">388.1 tok/s &divide; 78.5 comp tok &times; 3,600 s</td>
+                    <td class="num">~17,798 / hr</td>
+                  </tr>
+                  <tr>
+                    <td>Marginal Cost (100% sat.)</td>
+                    <td class="mono">$1.00/hr &divide; 17,798 &times; 10,000 tickets</td>
+                    <td class="num">$0.562 / 10k</td>
+                  </tr>
+                  <tr>
+                    <td>Dedicated GPU Crossover</td>
+                    <td class="mono">$1.00/hr &divide; $0.0006854 per 72B ticket</td>
+                    <td class="num">1,459 / hr</td>
+                  </tr>
+                  <tr>
+                    <td>Training Payback (Run 2)</td>
+                    <td class="mono">$0.2062 &divide; ($0.0006854 &minus; $0.0000562)</td>
+                    <td class="num">328 tickets</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="footnote" id="ood-mix-footnote" style="margin-top:0;">
+              Measured hybrid routing split across 120 tickets: <strong>100 QLoRA</strong> / <strong>20 Frontier OOD</strong> / <strong>0 Guard Fallback</strong> / <strong>0 Rejected</strong>. At 16.7% OOD, a dedicated $1.00/hr A10G requires ~<strong>1,752 total tickets/hr</strong> (1,459 in-domain tickets/hr) to cost less than pay-per-token Qwen2.5-72B.
             </div>
           </div>
         </div>
@@ -336,9 +415,9 @@
         <div class="panel-head-flex">
           <div>
             <span class="tag tag-slate" style="margin-bottom:0.4rem;">Prediction Error Inspector · ./data/diffs.json</span>
-            <h3 class="subhead" style="margin-bottom:0.2rem;">Field-by-Field Ground Truth vs. All 5 Models (120 Real Tickets)</h3>
+            <h3 class="subhead" style="margin-bottom:0.2rem;">Field-by-Field Ground Truth vs. All 5 Systems (120 Tickets)</h3>
             <p style="font-size:0.84rem;color:var(--ink-muted);">
-              Inspect exact mismatches across <code>queue</code>, <code>policy_code</code>, <code>severity</code>, <code>sla_hours</code>, and <code>requires_escalation</code>. Use <kbd class="mono" style="font-size:0.7rem;">&uarr;</kbd>/<kbd class="mono" style="font-size:0.7rem;">&darr;</kbd> keys to browse or copy shareable <code>#ticket=</code> links.
+              Inspect exact mismatches across <code>queue</code>, <code>policy_code</code>, <code>severity</code>, <code>sla_hours</code>, and <code>requires_escalation</code>. Use <kbd class="mono" style="font-size:0.7rem;">&uarr;</kbd>/<kbd class="mono" style="font-size:0.7rem;">&darr;</kbd> keys to browse or copy shareable <code>#ticket=</code> permalinks.
             </p>
           </div>
           <span class="tag tag-accent" id="diff-count-label">Showing 120 tickets</span>
@@ -350,60 +429,61 @@
             <select id="diff-split">
               <option value="all">All Splits (120)</option>
               <option value="test">In-Domain (100)</option>
-              <option value="ood">OOD Addenda (20)</option>
+              <option value="ood">Out-of-Distribution Addenda (20)</option>
             </select>
           </div>
           <div>
             <label class="field-label" for="diff-filter">Outcome Filter</label>
             <select id="diff-filter">
               <option value="disagree">Any Model Disagrees</option>
-              <option value="qlora_ood_fail">QLoRA OOD Failures (9)</option>
-              <option value="qlora_wins">QLoRA Beats Qwen-72B (9)</option>
-              <option value="frontier_wins">Qwen-72B Beats QLoRA (9)</option>
-              <option value="llama_errors">Llama-3.3-70B Errors (17)</option>
-              <option value="both_miss">Both QLoRA &amp; 72B Miss (3)</option>
-              <option value="all">All Tickets (120)</option>
+              <option value="qlora_ood_fail">QLoRA OOD Failures</option>
+              <option value="qlora_wins">QLoRA Exact &amp; Qwen-72B Miss</option>
+              <option value="frontier_wins">Qwen-72B Exact &amp; QLoRA Miss</option>
+              <option value="llama_errors">Llama-3.3-70B Errors</option>
+              <option value="both_miss">Both QLoRA &amp; Qwen-72B Miss</option>
+              <option value="all">All Tickets</option>
             </select>
           </div>
           <div>
             <label class="field-label" for="diff-search">Search Ticket / Policy / Queue</label>
             <input id="diff-search" type="search" placeholder="e.g. OOD-0014, POL-VIP-10, infra-sre..." />
           </div>
-          <div style="display:flex;gap:0.35rem;flex-wrap:wrap;padding-bottom:0.2rem;">
-            <span class="mini-pill mini-ok">Q</span>
-            <span class="mini-pill mini-ok">72</span>
-            <span class="mini-pill mini-ok">70</span>
-            <span class="mini-pill mini-violet">H</span>
+          <div class="inspector-legend" aria-label="Ticket status pill legend">
+            <span class="inspector-legend-item"><span class="mini-pill mini-ok">Q</span> QLoRA</span>
+            <span class="inspector-legend-item"><span class="mini-pill mini-ok">72</span> Qwen-72B</span>
+            <span class="inspector-legend-item"><span class="mini-pill mini-ok">70</span> Llama-70B</span>
+            <span class="inspector-legend-item"><span class="mini-pill mini-violet">H</span> Hybrid</span>
+            <span class="inspector-legend-item"><span class="mini-pill mini-err">X</span> Miss</span>
           </div>
         </div>
 
         <div class="inspector-grid">
           <div id="ticket-list" class="ticket-list" role="listbox" aria-label="Filtered tickets"></div>
           <div id="ticket-detail" class="ticket-detail" aria-live="polite">
-            <p style="font-size:0.86rem;color:var(--ink-muted);">Loading 120 real model predictions from <code>./data/diffs.json</code>...</p>
+            <p style="font-size:0.86rem;color:var(--ink-muted);">Loading 120 model predictions from <code>./data/diffs.json</code>...</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- §04 LIVE A10G & FRONTIER EVAL -->
+    <!-- §04 A10G & FRONTIER EVALUATION -->
     <section class="section" id="benchmark">
-      <div class="section-kicker">§04 · Live NVIDIA A10G &amp; Frontier Evaluation</div>
-      <h2>Head-to-head accuracy, Pareto frontier, Wilson 95% CIs, and guardrail telemetry</h2>
+      <div class="section-kicker">§04 · NVIDIA A10G &amp; Frontier Evaluation</div>
+      <h2>Head-to-head accuracy, Pareto frontier, training loss, and fault-injection recovery</h2>
       <p class="section-intro" id="provenance-note">
-        Every metric below is hydrated from real NVIDIA A10G (22.3 GB, $1.00/hr) and Hugging Face Inference Router runs (Seed 20260401, 100 in-domain + 20 OOD override tickets).
+        Metrics below are loaded from NVIDIA A10G (22.3 GB VRAM, $1.00/hr) and Hugging Face Inference Router evaluation runs (Seed 20260401, 100 in-domain + 20 out-of-distribution override tickets).
       </p>
 
-      <!-- Row 1: Chunky Horizontal Bars + Warm Paper Pareto SVG -->
+      <!-- Row 1: Horizontal Bars + Pareto Frontier SVG -->
       <div class="grid-2" style="margin-bottom:1.25rem;">
         <div class="card">
-          <h3 class="subhead" style="margin-bottom:0.85rem;">Headline Benchmark Comparison (True-Scale Bars)</h3>
+          <h3 class="subhead" style="margin-bottom:0.85rem;">Headline Benchmark Comparison</h3>
           <div id="headline-bars"></div>
 
           <div style="margin-top:1rem;padding-top:0.85rem;border-top:2px solid var(--border);">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
               <span class="mono" style="font-size:0.7rem;font-weight:700;text-transform:uppercase;">QLoRA 1.5B Per-Field In-Domain Accuracy (n=100)</span>
-              <span class="tag tag-pass">0% Queue/Policy Errors</span>
+              <span class="tag tag-pass">0% Queue / Policy Errors</span>
             </div>
             <div class="field-mini-grid" id="field-mini-grid"></div>
             <div class="footnote" id="error-summary-box" style="margin-top:0.75rem;"></div>
@@ -411,29 +491,34 @@
         </div>
 
         <div class="card">
-          <div class="panel-head-flex" style="margin-bottom:0.5rem;">
+          <div class="panel-head-flex" style="margin-bottom:0.4rem;">
             <div>
-              <h3 class="subhead" style="margin-bottom:0.15rem;">Accuracy vs. Cost / Latency Pareto Frontier</h3>
-              <p style="font-size:0.78rem;color:var(--ink-muted);">Hover or Tab-focus points for Wilson 95% CIs &amp; exact operating points. Top-left is optimal.</p>
+              <h3 class="subhead" style="margin-bottom:0.2rem;">Accuracy vs. Cost / Latency Pareto Frontier</h3>
+              <p style="font-size:0.8rem;color:var(--ink-muted);line-height:1.5;">
+                <strong>How to read this chart:</strong> Up is more accurate; left is cheaper or faster. The dashed line joins non-dominated systems that no other model beats on both axes; points below and to the right are dominated (a dashed ring marks a single dominant point).
+              </p>
             </div>
           </div>
-          <div class="control-pair" style="margin-bottom:0.55rem;">
+          <div class="control-pair" style="margin-bottom:0.45rem;">
             <div>
               <label class="field-label" for="pareto-split">Benchmark Split</label>
               <select id="pareto-split">
                 <option value="in_domain">In-Domain (n=100)</option>
-                <option value="ood">OOD Override (n=20)</option>
+                <option value="ood">Out-of-Distribution Override (n=20)</option>
               </select>
             </div>
             <div>
-              <label class="field-label" for="pareto-x">X-Axis Metric</label>
+              <label class="field-label" for="pareto-x">X-Axis Operating Point</label>
               <select id="pareto-x">
-                <option value="cost_b16">$/10k Tickets (b=16 GPU sat.)</option>
-                <option value="cost_b1">$/10k Tickets (b=1 GPU / API)</option>
-                <option value="latency">Latency p50 (ms, b=1)</option>
+                <option value="cost_b16">$/10k Tickets (batch=16 GPU vs API)</option>
+                <option value="cost_b1">$/10k Tickets (batch=1 GPU vs API)</option>
+                <option value="latency">Latency p50 (ms, batch=1 measured)</option>
               </select>
             </div>
           </div>
+          <p style="font-size:0.76rem;color:var(--ink-muted);margin-bottom:0.55rem;">
+            <strong>Why <code>batch=1</code> vs. <code>batch=16</code> differs 10&times;:</strong> At <code>batch=1</code>, one request occupies the GPU at a time ($5.563/10k). At <code>batch=16</code>, 16 requests share each forward pass at the same $1.00/hr GPU rent ($0.562/10k).
+          </p>
           <div class="chart-toggles">
             <label class="toggle-chip"><input id="pareto-log-x" type="checkbox" /> Log X-axis</label>
             <label class="toggle-chip"><input id="pareto-zoom-y" type="checkbox" checked /> Zoom Y (30–104%)</label>
@@ -448,28 +533,28 @@
       </div>
 
       <!-- Row 2: Full Head-to-Head Table -->
-      <h3 class="subhead" style="margin-bottom:0.55rem;">Full Head-to-Head Benchmark Table (Operating Points Explicitly Separated)</h3>
+      <h3 class="subhead" style="margin-bottom:0.55rem;">Full Head-to-Head Benchmark Table</h3>
       <div class="table-wrap">
         <table id="comparison-table">
           <thead>
             <tr>
               <th>Model / System</th>
               <th class="num">Avg Prompt Tok</th>
-              <th class="num">ID Exact (n=100) + 95% CI</th>
-              <th class="num">ID JSON / PII</th>
+              <th class="num">In-Domain Exact (n=100) + 95% CI</th>
+              <th class="num">JSON / PII Pass</th>
               <th class="num">OOD Exact (n=20) + 95% CI</th>
               <th class="num">Latency p50 / p95 (b=1)</th>
-              <th class="num">$/10k (b=1)</th>
+              <th class="num">$/10k (b=1 / API)</th>
               <th class="num">$/10k (b=16 sat.)</th>
             </tr>
           </thead>
           <tbody id="comparison-tbody">
-            <tr><td colspan="8" class="mono" style="text-align:center;color:var(--ink-muted);">Hydrating real measurements from ./data/results.json...</td></tr>
+            <tr><td colspan="8" class="mono" style="text-align:center;color:var(--ink-muted);">Loading measurements from ./data/results.json...</td></tr>
           </tbody>
         </table>
       </div>
       <div class="footnote" style="margin-bottom:1.25rem;">
-        <strong>Statistical &amp; Cost Footnote:</strong> Wilson 95% CIs computed directly from real outcomes. Paired exact McNemar tests: ID QLoRA vs. Base <code>p = 1.97e-11</code>; ID QLoRA vs. Qwen2.5-72B <code>p = 1.00</code> (statistically indistinguishable at n=100); ID QLoRA vs. Llama-3.3-70B <code>p = 0.405</code>; OOD QLoRA vs. Frontier/Base <code>p = 0.0039</code>. Note that <code>batch=16</code> latency was not measured; <code>batch=1</code> latency is shown separately. Dedicated <code>$1.00/hr</code> A10G beats pay-per-token 72B above <code>1,459 tickets/hr</code> (<code>8.2%</code> of b=16 cap); API prompt caching is not modeled.
+        <strong>Statistical &amp; Cost Notes:</strong> Confidence intervals are Wilson 95% bounds. Paired exact McNemar tests on in-domain (n=100): QLoRA vs. Base <code>p = 1.97e-11</code>; QLoRA vs. Qwen2.5-72B <code>p = 1.00</code> (tied); QLoRA vs. Llama-3.3-70B <code>p = 0.405</code> (not statistically significant at n=100). On OOD (n=20), QLoRA vs. Frontier/Base yields nominal McNemar <code>p = 0.0039</code>, though the 20 tickets come from 5 addenda &times; 4 tickets (5 correlated clusters rather than 20 independent draws). <code>batch=16</code> per-request latency was not measured; <code>batch=1</code> latency is reported in its own column. API prompt caching on the ~1,535-token static policy prefix is not modeled.
       </div>
 
       <!-- Row 3: Loss Curve + Fault Injection Recovery -->
@@ -483,14 +568,17 @@
             <label class="toggle-chip"><input id="loss-log-y" type="checkbox" checked /> Log Y-axis</label>
           </div>
           <div id="loss-chart" class="chart-paper"></div>
+          <p class="footnote" style="margin-top:0.65rem;">
+            <strong>Reading this curve:</strong> The dashed teal line (<code>0.0570</code>) is the mean cross-entropy loss across all 450 steps, heavily weighted by the steep initial drop from <code>0.849</code> (step 15) to <code>0.059</code> (epoch 1). By step 450 (epoch 6), completion loss reaches <code>0.0063</code>—near-memorization of the 600 training tickets, which is consistent with strong static rule fitting alongside OOD override rigidity.
+          </p>
           <div id="economics-grid" class="kv-grid-4"></div>
         </div>
 
         <div class="card">
           <div class="panel-head-flex" style="margin-bottom:0.5rem;">
             <div>
-              <h3 class="subhead" style="margin-bottom:0.15rem;">Fault-Injection &amp; Guardrail Recovery (5 Modes &times; 10 ID)</h3>
-              <p style="font-size:0.79rem;color:var(--ink-muted);">Deterministic <code>RoutingValidator</code> catches malformed JSON, markdown fences, raw PII leaks, invalid enums, and timeouts—recovering valid JSON via Qwen2.5-72B.</p>
+              <h3 class="subhead" style="margin-bottom:0.15rem;">Fault-Injection &amp; Guardrail Recovery (5 Modes &times; 10 Tickets)</h3>
+              <p style="font-size:0.79rem;color:var(--ink-muted);"><code>HybridTicketRouter</code> catches adapter timeouts via its client-error branch, and <code>RoutingValidator</code> catches malformed JSON, markdown fences, pattern-matched raw PII leaks, and invalid Pydantic enums—falling back to Qwen2.5-72B.</p>
             </div>
           </div>
           <div class="table-wrap" style="box-shadow:none;">
@@ -508,62 +596,59 @@
             </table>
           </div>
           <div class="footnote" style="margin-top:0.8rem;">
-            <strong>Clean-Run Guardrail Honesty:</strong> All 5 fault modes share the same 10 in-domain tickets; "100% recovery" measures valid-JSON recovery (8/10 exact match via 72B). On uncorrupted ID traffic, <code>routed_frontier_fallback = 0</code> because all 12 QLoRA misses were schema-valid semantic threshold errors.
+            <strong>Scope of the fault test:</strong> All 5 fault modes were injected into the same 10 in-domain tickets; "100% recovery" measures valid-JSON recovery (8/10 exact match on Qwen2.5-72B). On uncorrupted in-domain traffic, <code>routed_frontier_fallback = 0</code> because all 12 QLoRA misses were schema-valid JSON (5 spurious billing escalations, 4 IAM and 3 outage tier errors). Regex PII checks verify known token patterns and input strings, not an exhaustive semantic PII proof.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- §05 ENGINEERING TRADE-OFFS & HONEST FABLE 5.2 CAVEATS -->
+    <!-- §05 LIMITATIONS & PRODUCTION TRADE-OFFS -->
     <section class="section" id="tradeoffs">
-      <div class="section-kicker">§05 · Engineering Trade-Offs &amp; Honest Benchmark Caveats</div>
-      <h2>What breaks, what was confounded, and what it takes to ship this in production</h2>
-      <p class="section-intro">
-        Staff-level benchmark rigor means disclosing confounds, unmodeled costs, latency concessions, and failure modes up front instead of burying them in footnotes.
-      </p>
+      <div class="section-kicker">§05 · Limitations &amp; Threats to Validity</div>
+      <h2>Confounds, unmodeled costs, latency boundaries, and what production deployment requires</h2>
 
       <div class="grid-2">
         <div class="problem-card" style="border-top-color:var(--violet);">
           <div>
-            <span class="tag tag-violet">Caveat 01 · Confounded Run 1 &rarr; Run 2 (+66 pp)</span>
-            <h3>Six Variables Changed Together (22% &rarr; 88%)</h3>
-            <p>Run 1 (unmasked full-sequence loss, <code>r=16</code>, <code>alpha=32</code>, 3 epochs / 114 steps, batch 16, LR <code>2e-4</code>) scored 22.0%—worse than untuned Base 1.5B (43.0%). Run 2 jumped to 88.0% by masking the <code>77.7%</code> prompt token share (<code>274 / 352.5</code>) with <code>-100</code>, AND scaling <code>r=32/alpha=64</code>, 6 epochs (450 steps), batch 8, and LR <code>3e-4</code>. Furthermore, <code>0.0570</code> is run-average loss (step-450 loss is <code>0.0063</code>), and <code>test.jsonl</code> selected Run 2 without a separate val split.</p>
+            <span class="tag tag-violet">Limitation 01 · Confounded Training Jump &amp; Selection Bias</span>
+            <h3>Six Variables Changed Together (22% &rarr; 88%) &amp; No Validation Split</h3>
+            <p>Run 1 (full-sequence unmasked loss, <code>r=16</code>, <code>alpha=32</code>, 3 epochs, effective batch 16, learning rate <code>2e-4</code>; 114 steps) scored 22.0% on the compact 274-token prompt. Run 2 reached 88.0% after changing six training hyperparameters simultaneously: (1) completion-only <code>-100</code> prompt masking, (2) LoRA rank <code>r=16 &rarr; 32</code>, (3) <code>alpha=32 &rarr; 64</code>, (4) epochs <code>3 &rarr; 6</code>, (5) effective batch size <code>16 &rarr; 8</code> (yielding 450 steps), and (6) learning rate <code>2e-4 &rarr; 3e-4</code>. Separately, <code>test.jsonl</code> was used to pick Run 2 over Run 1 without a held-out validation split, which introduces model-selection bias into the 88.0% figure.</p>
           </div>
-          <div class="problem-stat">Disclosure: Confounded before/after · Isolating masking alone needs one ~$0.21 control run</div>
+          <div class="problem-stat">Isolating loss masking requires one ~$0.21 control run plus a separate validation split</div>
         </div>
 
         <div class="problem-card" style="border-top-color:var(--teal);">
           <div>
-            <span class="tag tag-teal">Caveat 02 · Operating Points &amp; Latency Concession</span>
-            <h3>batch=1 vs. batch=16 Separated; Llama-70B Wins p50/p95</h3>
-            <p>We refuse to pair <code>batch=1</code> latency with <code>batch=16</code> cost as one operating point. Under vanilla Hugging Face <code>generate()</code> (<code>batch=1</code>), QLoRA 1.5B (<code>1,993.8 / 2,135.5 ms</code>) beats Qwen2.5-72B (<code>3,825.0 / 5,810.4 ms</code>, 2.7x tighter tail) but <strong>loses to hosted Llama-3.3-70B</strong> (<code>1,184.6 / 1,831.2 ms</code>). <code>batch=16</code> cost (<code>$0.562/10k</code> at <code>388.1 tok/s</code>) did not measure per-request latency.</p>
+            <span class="tag tag-teal">Limitation 02 · Serving Latency &amp; Operating Points</span>
+            <h3>Llama-3.3-70B Is Faster at batch=1; vLLM Not Benchmarked</h3>
+            <p><code>batch=1</code> latency and <code>batch=16</code> cost represent different serving operating points and are reported in separate columns. Under vanilla Hugging Face <code>generate()</code> at <code>batch=1</code>, QLoRA 1.5B (<code>1,993.8 / 2,135.5 ms</code> p50/p95) is faster than Qwen2.5-72B (<code>3,825.0 / 5,810.4 ms</code>) but <strong>slower than hosted Llama-3.3-70B</strong> (<code>1,184.6 / 1,831.2 ms</code>). Escaped OOD tickets inherit Qwen2.5-72B latency (<code>4,510.8 / 6,467.0 ms</code>), making hybrid latency bimodal. Continuous-batching engines (vLLM / TensorRT-LLM) were not measured.</p>
           </div>
-          <div class="problem-stat">Disclosure: Unmeasured vLLM speedup omitted · Operating points reported in separate columns</div>
+          <div class="problem-stat">batch=16 cost ($0.562/10k at 388.1 tok/s) did not record per-request latency</div>
         </div>
 
         <div class="problem-card" style="border-top-color:var(--accent);">
           <div>
-            <span class="tag tag-accent">Caveat 03 · Fixed $1.00/hr GPU Utilization Crossover</span>
-            <h3>1,459 Tickets/Hr Floor &amp; Unmodeled Prompt Caching</h3>
-            <p>A dedicated <code>$1.00/hr</code> (<code>$720/month</code>) NVIDIA A10G only beats pay-per-token Qwen2.5-72B above <strong>1,459 tickets/hr</strong> (<code>8.2%</code> of <code>b=16</code> capacity, ~1.05M tickets/mo) or <strong>889 tickets/hr</strong> vs. Llama-3.3-70B (<code>5.0%</code> cap). At <code>batch=1</code> (<code>1,797/hr</code> ceiling), beating 72B demands <code>81.2%</code> utilization. Including Run 1's <code>$0.1301</code> run raises total train cost to <code>$0.3363</code> (<code>535</code>-ticket marginal payback), and frontier API prompt caching on the 1,809-token prefix is not modeled.</p>
+            <span class="tag tag-accent">Limitation 03 · Fixed GPU Floor &amp; API Prompt Caching</span>
+            <h3>1,459 Tickets/Hr Utilization Floor &amp; Unmodeled Prefix Caching</h3>
+            <p>A dedicated <code>$1.00/hr</code> (<code>$720/month</code>) NVIDIA A10G costs less than pay-per-token Qwen2.5-72B only above <strong>1,459 sustained in-domain tickets/hr</strong> (8.2% of <code>batch=16</code> capacity, ~1.05M tickets/month) or <strong>889 tickets/hr</strong> vs. Llama-3.3-70B. Including Run 1's <code>$0.1301</code> job brings total experiment training spend to <code>$0.3363</code> (535-ticket marginal payback). Equally important, the frontier prompt's ~1,535-token static policy prefix (out of 1,809 total prompt tokens) is an ideal candidate for provider prompt caching—which is unmodeled here and would narrow the 12.2&times; marginal cost gap.</p>
           </div>
-          <div class="problem-stat">Rule of Thumb: Below ~1,500 req/hr, pay-per-token frontier APIs beat dedicated GPUs</div>
+          <div class="problem-stat">Below ~1,500 req/hr, pay-per-token APIs (especially with prefix caching) beat dedicated GPUs</div>
         </div>
 
         <div class="problem-card" style="border-top-color:var(--fail);">
           <div>
-            <span class="tag tag-fail">Caveat 04 · 12 ID + 9 OOD Error Breakdown &amp; Hybrid Limits</span>
-            <h3>Zero Queue/Policy Misses ID; Marker Gate vs. Unlabeled Drift</h3>
-            <p>All <strong>12 QLoRA ID errors</strong> are schema-valid numeric threshold/escalation boundaries: <code>5 POL-BILLING-07</code>, <code>4 POL-IAM-05</code>, and <code>3 POL-OUTAGE-04</code> (0 queue/policy misses; only 3 shared misses with 72B). All <strong>9 OOD errors</strong> are rigidity collapses: <code>5</code> SLA snaps (8h/6h &rarr; 4h) + <code>4</code> full policy reversions. Hybrid's <code>100%</code> OOD score holds by construction on explicit <code>[RUNTIME POLICY ADDENDUM]</code> markers; unlabeled drift in production still requires confidence/entropy routing or canary probes.</p>
+            <span class="tag tag-fail">Limitation 04 · Marker Gate Scope &amp; Error Anatomy</span>
+            <h3>Explicit Addenda Only; Unlabeled Policy Drift Needs Different Gates</h3>
+            <p>All <strong>12 in-domain QLoRA errors</strong> are schema-valid JSON: <strong>5 spurious billing escalations</strong> (<code>POL-BILLING-07</code> on non-VIP tickets from $950 to $14.5k), <strong>4 IAM</strong> (<code>POL-IAM-05</code>), and <strong>3 outage</strong> (<code>POL-OUTAGE-04</code>) tier errors (0 queue or policy misses). All <strong>9 OOD errors</strong> are rigidity failures clustered by addendum (<code>AI-AUDIT 4/4</code>, <code>PARTNER 3/4</code>, <code>DR-TEST 2/4</code>; <code>SANCTIONS 0/4</code>, <code>HOLIDAY 0/4</code>): 5 SLA snaps (<code>8h/6h &rarr; 4h</code>) plus 4 full policy reversions. The hybrid router reaches 100% OOD exact match by construction because <code>is_ood_ticket()</code> checks the structured <code>runtime_addendum</code> field first (firing on all 20 benchmark tickets) and falls back to the <code>[RUNTIME POLICY ADDENDUM]</code> header. Handling unlabeled drift in production requires token-entropy/confidence routing, periodic canary probes, or mixing synthetic override examples into fine-tuning data.</p>
           </div>
-          <div class="problem-stat">Benchmark Limits: Single seed (20260401) · Deterministic oracle rules + unstructured prose/PII</div>
+          <div class="problem-stat">Single seed (20260401) · 5 OOD addenda &times; 4 tickets (clustered sample) · Deterministic rule oracle</div>
         </div>
       </div>
     </section>
 
     <footer class="footer">
       <div>
-        100% real measurements loaded statically from <code>./data/results.json</code> &amp; <code>./data/diffs.json</code> (pure static assets · CloudFront &amp; FastAPI ready).
+        All figures are loaded from <code>./data/results.json</code> and <code>./data/diffs.json</code> (HF A10G Job <code>6b18f9356c85904311536efa</code>, Seed <code>20260401</code>).
       </div>
       <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">
         <a href="https://github.com/ritwikareddykancharla/finetune-qlora-vs-frontier" target="_blank" rel="noopener">GitHub Repo</a>
