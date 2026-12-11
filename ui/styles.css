@@ -371,37 +371,37 @@ h1 {
   padding: 1.25rem;
 }
 
-.deadpan-brief {
+.summary-brief {
   margin-bottom: 1.25rem;
   padding: 1.25rem 1.4rem;
   border-left: 5px solid var(--accent);
 }
 
-.deadpan-brief-lead {
+.summary-brief-lead {
   font-size: 0.95rem;
   font-weight: 700;
   color: var(--ink);
   margin-bottom: 0.65rem;
 }
 
-.deadpan-brief ul {
+.summary-brief ul {
   margin: 0 0 0.9rem 1.25rem;
   font-size: 0.91rem;
   color: var(--ink-muted);
   line-height: 1.6;
 }
 
-.deadpan-brief ul.metrics-list {
+.summary-brief ul.metrics-list {
   margin-bottom: 0;
   color: var(--ink);
   font-size: 0.89rem;
 }
 
-.deadpan-brief li {
+.summary-brief li {
   margin-bottom: 0.36rem;
 }
 
-.deadpan-brief ul.metrics-list li {
+.summary-brief ul.metrics-list li {
   margin-bottom: 0.24rem;
 }
 

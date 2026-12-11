@@ -54,19 +54,19 @@
         </a>
       </div>
 
-      <h1>Fine-Tuned Small Model vs. Prompted Frontier Models</h1>
+      <h1>When Should You Fine-Tune a Small Model Instead of Prompting a 72B Model?</h1>
       <p class="hero-sub" id="hero-subtitle">
-        Prompting a 70B/72B model with a 12-rule enterprise Service Level Agreement (SLA) manual sends 1,809 tokens on every ticket. Fine-tuning a 1.5B model compresses that static rulebook into its weights (274 prompt tokens)—but degrades its ability to obey new inline overrides unless paired with a hybrid router.
+        Every time you ask a large model to follow company-specific rules, you have to paste the entire rulebook into every prompt. I trained a tiny 1.5B model on one GPU for 21 cents to see when fine-tuning beats prompting—and where it breaks.
       </p>
 
-      <div class="deadpan-brief card">
-        <p class="deadpan-brief-lead">
-          This study fine-tunes <code>Qwen2.5-1.5B-Instruct</code> using 4-bit NormalFloat (NF4) QLoRA on a single NVIDIA A10G GPU and evaluates it against prompted <code>Qwen2.5-72B-Instruct</code> and <code>Llama-3.3-70B-Instruct</code> on 100 in-domain tickets plus 20 out-of-distribution (OOD) runtime policy overrides.
+      <div class="summary-brief card">
+        <p class="summary-brief-lead">
+          <strong>The short version:</strong> I fine-tuned <code>Qwen2.5-1.5B-Instruct</code> on 600 enterprise support tickets (NVIDIA A10G, 4-bit QLoRA) and tested it head-to-head against prompted <code>Qwen2.5-72B</code> and <code>Llama-3.3-70B</code> on 100 normal tickets and 20 brand-new policy curveballs.
         </p>
         <ul>
-          <li><strong>Policy-in-weights compression:</strong> Moving the 12 static rules and 3 few-shot examples out of the prompt and into trained weight updates lifts 1.5B exact match from 43.0% to 88.0%—matching <code>Qwen2.5-72B</code> (88.0%) while cutting prompt tokens 6.6&times;.</li>
-          <li><strong>Out-of-distribution rigidity:</strong> When a ticket includes an unseen inline <code>[RUNTIME POLICY ADDENDUM]</code>, standalone QLoRA drops to 55.0%, whereas untuned Base 1.5B and both frontier models follow the explicit addendum at 100.0%.</li>
-          <li><strong>Hybrid architecture &amp; GPU utilization floor:</strong> Routing explicit addenda and validation faults to <code>Qwen2.5-72B</code> keeps routine tickets on the 274-token fast path, while the cost model separates marginal training payback from the dedicated <code>$1.00/hr</code> GPU utilization crossover (<code>1,459 tickets/hr</code>).</li>
+          <li><strong>Fine-tuning wins on fixed rules:</strong> Accuracy jumped from <strong>43.0% to 88.0%</strong>—matching <code>Qwen2.5-72B</code> while cutting prompt size <strong>6.6&times;</strong> (1,809 &rarr; 274 tokens).</li>
+          <li><strong>Fine-tuning breaks on new rules:</strong> When a ticket includes a temporary inline policy override, the fine-tuned 1.5B model drops to <strong>55.0%</strong>. Untuned models follow the new instruction at <strong>100.0%</strong>.</li>
+          <li><strong>The practical fix &amp; cost reality:</strong> A lightweight router sends routine tickets to the 1.5B model and temporary overrides to 72B—and self-hosting a <code>$1.00/hr</code> GPU only beats hosted APIs above <strong>1,459 tickets/hr</strong>.</li>
         </ul>
       </div>
 
@@ -116,10 +116,13 @@
 
     <!-- §01 THE TASK & DECISION BOUNDARY -->
     <section class="section" id="problem">
-      <div class="section-kicker">§01 · The Task &amp; Decision Boundary</div>
-      <h2>What the router classifies, how exact match is graded, and three operating regimes</h2>
+      <div class="section-kicker">§01 · Start With One Real Ticket</div>
+      <h2>The job: classify a messy support ticket without leaking customer data</h2>
       <p class="section-intro">
-        Each incoming support ticket arrives as structured account metadata plus unstructured prose containing raw Personally Identifiable Information (PII: emails, IPv4 addresses, <code>ACCT-*</code> IDs, and phone numbers). The model must apply a 12-rule precedence tree, emit one strict 6-key JSON object with no markdown fences, and redact all raw PII in <code>redacted_summary</code> so downstream queue logs stay compliant.
+        Before comparing models, look at one real input. Each ticket arrives with account fields, free-text notes, and sensitive customer data like emails, IP addresses, and account IDs.
+      </p>
+      <p class="section-intro" style="margin-top:-0.65rem;">
+        The model has to apply a 12-rule priority tree, output clean 6-key JSON with no extra text, and replace every sensitive value with placeholders like <code>[EMAIL]</code> and <code>[IP]</code>.
       </p>
 
       <div class="task-grid">
